@@ -1,0 +1,114 @@
+{
+  "name": "Quote Request Intake (sample — deliberately flawed)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "quote-request",
+        "responseMode": "onReceived",
+        "authentication": "none"
+      },
+      "id": "0a1b2c3d-1111-4aaa-8bbb-000000000001",
+      "name": "Quote Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [0, 0],
+      "webhookId": "quote-request-sample"
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = eval($json.body);\nconst key = process.env.API_KEY;\nreturn [{ json: { domain: raw.domain, message: raw.message } }];"
+      },
+      "id": "0a1b2c3d-1111-4aaa-8bbb-000000000002",
+      "name": "Parse Request",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [220, 0]
+    },
+    {
+      "parameters": {
+        "url": "https://api.example.com/v1/companies?domain={{ $json.domain }}",
+        "authentication": "headerAuth",
+        "options": {}
+      },
+      "id": "0a1b2c3d-1111-4aaa-8bbb-000000000003",
+      "name": "Enrich Company",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [440, 0]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.message }}",
+        "options": {
+          "systemMessage": "You draft a short reply to an inbound quote request. Reply in plain text."
+        }
+      },
+      "id": "0a1b2c3d-1111-4aaa-8bbb-000000000004",
+      "name": "Draft Reply",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [660, 0]
+    },
+    {
+      "parameters": {
+        "resource": "contact",
+        "operation": "upsert",
+        "email": "={{ $json.email }}",
+        "additionalFields": {
+          "customProperties": "token: sk-FAKE-EXAMPLE-0123456789abcdef"
+        }
+      },
+      "id": "0a1b2c3d-1111-4aaa-8bbb-000000000005",
+      "name": "Save to CRM",
+      "type": "n8n-nodes-base.hubspot",
+      "typeVersion": 2.1,
+      "position": [880, 0],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": "#quotes",
+        "text": "New quote request from {{ $json.domain }}"
+      },
+      "id": "0a1b2c3d-1111-4aaa-8bbb-000000000006",
+      "name": "Notify Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [1100, 0]
+    }
+  ],
+  "connections": {
+    "Quote Webhook": {
+      "main": [[{ "node": "Parse Request", "type": "main", "index": 0 }]]
+    },
+    "Parse Request": {
+      "main": [[{ "node": "Enrich Company", "type": "main", "index": 0 }]]
+    },
+    "Enrich Company": {
+      "main": [[{ "node": "Draft Reply", "type": "main", "index": 0 }]]
+    },
+    "Draft Reply": {
+      "main": [[{ "node": "Save to CRM", "type": "main", "index": 0 }]]
+    },
+    "Save to CRM": {
+      "main": [[{ "node": "Notify Slack", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "saveDataSuccessExecution": "all",
+    "saveDataErrorExecution": "all",
+    "saveExecutionProgress": true
+  },
+  "active": true,
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "versionId": "sample-0001",
+  "id": "sample-workflow",
+  "tags": []
+}
