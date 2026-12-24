@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>n8n Workflow Hardening Audit · One-Pager · LuLu Hsiao</title>
+<title>Your n8n automation should save you time · One-pager · LuLu Hsiao</title>
 <style>
   :root{
     --ink:#171a1f; --muted:#5c6470; --line:#dcdfe3; --soft:#f4f5f3;
@@ -78,8 +78,8 @@
   <div class="top">
     <div>
       <div class="kicker">One-Page Service Brief · n8n · Fixed Fee</div>
-      <h1>Your n8n workflow works.<br>Will it survive Monday?</h1>
-      <p class="sub">A 3-day, fixed-fee audit of the n8n workflow your business already runs on — ten checks, ranked fixes, a handover.</p>
+      <h1>You built it to save time.<br>Let&rsquo;s make sure it still does.</h1>
+      <p class="sub">A 3-day, fixed-fee check of the n8n workflow your business already runs on: what it is quietly costing you, what to fix first, and how to keep it reliable without watching it.</p>
     </div>
     <div class="who">
       <b>LuLu Hsiao</b>
@@ -89,17 +89,17 @@
     </div>
   </div>
 
-  <p class="lead">Most automation does not fail loudly. It <b>stops quietly</b>: a node errors and nobody is told, a retry writes the lead twice, an invoice never reaches the ledger, or an inbound email talks your AI agent into the wrong tool.</p>
+  <p class="lead">You didn&rsquo;t set this up to babysit it. But when a step breaks without telling anyone, the work lands back on your desk: a lead never followed up, an invoice that never got booked, a reply sent to the wrong place. <b>I find those spots first.</b></p>
 
-  <h2>What usually breaks after go-live</h2>
+  <h2>Where your time and money leak quietly</h2>
   <ul class="breaks">
-    <li class="bad"><b>Silent failure</b>A branch errors; no alert, no trace. The record is gone.</li>
-    <li class="bad"><b>Credential sprawl</b>Tokens in node fields, shared keys, no rotation.</li>
-    <li class="bad"><b>Duplicate runs</b>Webhook retries write a second contact or invoice.</li>
-    <li class="bad"><b>AI with too much reach</b>Prompt injection reaches your CRM — no approval gate.</li>
+    <li class="bad"><b>Silent failure</b>A branch errors; no one is told. The record is just gone.</li>
+    <li class="bad"><b>Stale keys everywhere</b>Tokens pasted into nodes, shared across people, never rotated.</li>
+    <li class="bad"><b>Double entries</b>One retry writes the lead or invoice twice.</li>
+    <li class="bad"><b>An AI that oversteps</b>A stray email talks your agent into touching the CRM &mdash; without asking anyone.</li>
   </ul>
 
-  <h2>What I check (ten points, exact nodes)</h2>
+  <h2>Ten things you no longer have to watch yourself</h2>
   <ol class="checks">
     <li><b>Trigger security</b> — webhook auth, signatures, replay window</li>
     <li><b>Credentials</b> — least privilege, encrypted, not hardcoded</li>
@@ -113,12 +113,12 @@
     <li><b>Handover</b> — runbook, owner, rollback step</li>
   </ol>
 
-  <h2>What you get</h2>
+  <h2>What ends up in your hands</h2>
   <div class="deliv">
-    <div class="d"><div class="n">01</div><div class="t"><b>Ranked issue register.</b> Severity × effort, tied to the exact node and parameter.</div></div>
-    <div class="d"><div class="n">02</div><div class="t"><b>Fix pack.</b> Ready-to-paste parameters and JSON patches.</div></div>
-    <div class="d"><div class="n">03</div><div class="t"><b>60-minute walkthrough.</b> Recorded; questions answered live.</div></div>
-    <div class="d"><div class="n">04</div><div class="t"><b>14-day re-check.</b> Same ten checks re-run on your fix.</div></div>
+    <div class="d"><div class="n">01</div><div class="t"><b>A plain list of what can go wrong</b> &mdash; ranked, each tied to the exact node and setting.</div></div>
+    <div class="d"><div class="n">02</div><div class="t"><b>Fixes ready to hand over</b> &mdash; copy-paste parameters and JSON patches.</div></div>
+    <div class="d"><div class="n">03</div><div class="t"><b>A recorded 60-minute walkthrough</b> &mdash; so you or your developer see what changed and why.</div></div>
+    <div class="d"><div class="n">04</div><div class="t"><b>A 14-day re-check</b> &mdash; the same ten checks re-run on your fix, so you can stop worrying.</div></div>
   </div>
 
   <div class="band">
@@ -129,20 +129,20 @@
     </div>
     <div class="r">
       <div class="tiny" style="letter-spacing:.12em;font-weight:800;color:#e5d8b8;">FREE SAMPLE · 24 HOURS</div>
-      <div style="font-family:Georgia,serif;font-size:18px;line-height:1.25;margin:5px 0 5px;">Send one workflow export.<br>Get a one-page red-flag list.</div>
+      <div style="font-family:Georgia,serif;font-size:18px;line-height:1.25;margin:5px 0 5px;">Send one workflow export.<br>Get a one-page list of red flags.</div>
       <div class="tiny">No call required. If it is not useful, delete it.</div>
     </div>
   </div>
 
-  <h2>How to start</h2>
+  <h2>How to start &mdash; about five minutes on your side</h2>
   <div class="steps">
     <div class="step"><div class="s">STEP 01</div>Export the workflow JSON; remove live credentials.</div>
-    <div class="step"><div class="s">STEP 02</div>Send it with one sentence: what it does, when it last broke.</div>
-    <div class="step"><div class="s">STEP 03</div>Within 24h: red-flag sample and scope note. You decide.</div>
+    <div class="step"><div class="s">STEP 02</div>Send it with one sentence: what it should do, and what worries you.</div>
+    <div class="step"><div class="s">STEP 03</div>Within 24h you get a red-flag sample and a scope note. Then you decide.</div>
   </div>
 
   <div class="foot">
-    <div class="who2"><b>Who does the work</b><br>20+ years in process design and internal controls — IPO control cycles, approval matrices, segregation of duties — and 12 ERP/MES implementations across 9 industries. Today: daily AI-agent pipelines, and guardrail-first agent tooling — <i>BlackBox</i> (audit-first guardrails, one-action kill switch) and <i>inputguard</i> (fail-loud validation). One-person company: you talk to the person who does the work.</div>
+    <div class="who2"><b>Who you&rsquo;ll be talking to</b><br>20+ years in process design and internal controls &mdash; IPO control cycles, approval matrices, segregation of duties &mdash; and 12 ERP/MES implementations across 9 industries. Today I check AI-built automations for weak spots, with open tools like <i>BlackBox</i> (stops risky actions before they happen) and <i>inputguard</i> (rejects bad input loudly). One-person company: you talk to the person doing the work.</div>
     <div class="stamp">One-pager · 2026-12-24<br>github.com/luluhsiao99<br>Upwork @luluhsiao99</div>
   </div>
 

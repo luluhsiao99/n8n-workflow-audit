@@ -51,7 +51,7 @@ Static checks cover 1, 2, 3, 6, 7 and parts of 2; items 4, 5, 8, 9, 10 are marke
 The same ten checks are offered as a 3-day, fixed-fee review of one workflow you already
 run: ranked issue register, fix pack, a 60-minute walkthrough, and a 14-day re-check.
 
-- One-page brief: [`docs/one-pager.pdf`](docs/one-pager.pdf) (HTML: [`docs/one-pager.html`](docs/one-pager.html))
+- One-page brief: [`docs/one-pager.pdf`](docs/one-pager.pdf) (HTML: [`docs/one-pager.html`](docs/one-pager.html)) · bilingual EN–中文: [`docs/one-pager-en-zh.pdf`](docs/one-pager-en-zh.pdf)
 - Fixed fee: USD 450 per workflow. Launch price USD 299 for the first three clients.
 - Free sample: send one workflow export (credentials removed) and get a one-page
   red-flag list within 24 hours.
@@ -96,6 +96,7 @@ scripts/audit_workflow.py     Static checker (Python 3, stdlib only)
 examples/sample_workflow.json Deliberately flawed sample
 docs/one-pager.pdf            Service one-page brief
 docs/one-pager.html           Same, as HTML
+docs/one-pager-en-zh.pdf      Bilingual (EN–中文) one-pager
 ```
 
 ## Limits

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>n8n Workflow Hardening Audit · 中英对照 One-Pager · LuLu Hsiao</title>
+<style>
+  :root{
+    --ink:#171a1f; --muted:#5c6470; --line:#dcdfe3; --soft:#f4f5f3;
+    --accent:#1d3c57; --accent-2:#8a5a1e; --bad:#8f3325; --ok:#2c6350;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:#e9eae6;color:var(--ink);
+    font-family:"Inter","Helvetica Neue",Arial,"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;-webkit-font-smoothing:antialiased;}
+  .sheet{width:794px;min-height:1123px;margin:24px auto;background:#fff;padding:34px 40px 24px;
+    box-shadow:0 1px 0 rgba(0,0,0,.04),0 18px 50px rgba(20,25,35,.10);position:relative;}
+  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;border-bottom:2px solid var(--ink);padding-bottom:10px;}
+  .kicker{font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent-2);font-weight:700;}
+  h1{font-family:Georgia,"Noto Serif SC","Songti SC","SimSun",serif;font-size:23px;line-height:1.2;margin:6px 0 4px;letter-spacing:-.2px;}
+  h1 span{display:block;}
+  h1 .zh{font-size:21px;font-weight:600;}
+  .sub{font-size:10.6px;color:var(--muted);margin:0;max-width:540px;line-height:1.45;}
+  .sub .zh{display:block;margin-top:2px;}
+  .who{text-align:right;font-size:10px;line-height:1.55;color:var(--muted);white-space:nowrap;}
+  .who b{display:block;color:var(--ink);font-size:12.5px;letter-spacing:.01em;}
+  .lead{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:9px 0 2px;border-left:3px solid var(--accent);background:var(--soft);}
+  .lead div{font-size:10.4px;line-height:1.5;padding:6px 10px;color:#22262d;}
+  .lead div.zh{color:#2a3038;border-left:1px dashed var(--line);}
+  .lead b{background:linear-gradient(transparent 62%, #ffe9a8 62%);}
+  h2{font-size:9.6px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);margin:11px 0 5px;font-weight:800;
+     display:flex;align-items:baseline;gap:8px;}
+  h2 .zh{letter-spacing:0;text-transform:none;color:#3a4a5a;font-weight:700;font-size:10.2px;}
+  h2 small{font-size:8.6px;color:var(--muted);font-weight:500;letter-spacing:0;text-transform:none;}
+  .pair{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);}
+  .pair > div{font-size:9.5px;line-height:1.42;padding:3.5px 8px 3.5px 0;}
+  .pair > div.zh{padding:3.5px 0 3.5px 10px;border-left:1px dashed var(--line);color:#2a3038;}
+  .pair b{font-weight:700;}
+  .breaks{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;}
+  .breaks .pair{display:block;border-top:none;border-left:3px solid var(--bad);padding:2px 0 2px 7px;margin-bottom:3px;}
+  .breaks .pair > div{border-left:none;padding:0;}
+  .breaks .pair > div.zh{margin-top:1px;color:#3b424b;font-size:9.3px;}
+  .checks{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;}
+  .checks .pair{grid-template-columns:1fr 1fr;border-top:1px solid #eceef0;}
+  .checks .pair .n{display:none;}
+  .deliv{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+  .d{background:var(--soft);border:1px solid #e6e8e1;padding:6px 9px;border-radius:3px;display:grid;grid-template-columns:1fr 1fr;gap:0 8px;}
+  .d .n{font-size:8.6px;font-weight:800;letter-spacing:.12em;color:var(--accent-2);grid-column:1 / -1;}
+  .d div.t{font-size:9.4px;line-height:1.4;}
+  .d div.zh{border-left:1px dashed var(--line);padding-left:8px;color:#2a3038;}
+  .band{display:grid;grid-template-columns:1.1fr .9fr;gap:0;margin-top:10px;border:1.5px solid var(--ink);}
+  .band .l{padding:8px 12px;}
+  .band .r{padding:8px 12px;background:var(--ink);color:#f2efe6;}
+  .band .lbl{font-size:8.8px;letter-spacing:.1em;font-weight:800;}
+  .band .lbl .zh{letter-spacing:0;font-weight:700;}
+  .price{font-family:Georgia,serif;font-size:22px;line-height:1.05;margin:2px 0 2px;}
+  .price small{font-family:inherit;font-size:10px;font-weight:400;opacity:.72;letter-spacing:.02em;}
+  .tiny{font-size:9px;line-height:1.42;color:var(--muted);}
+  .tiny .zh{display:block;}
+  .band .r .tiny{color:#c9c4b5;}
+  .band .r .big{font-family:Georgia,"Noto Serif SC",serif;font-size:13px;line-height:1.28;margin:3px 0 2px;}
+  .band .r .big .zh{font-family:"Noto Serif SC","Songti SC","SimSun",serif;display:block;font-size:12px;}
+  .steps{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:2px;}
+  .step{font-size:9.4px;line-height:1.4;padding-top:5px;border-top:2px solid var(--accent);}
+  .step .s{font-size:8.4px;letter-spacing:.12em;font-weight:800;color:var(--accent-2);}
+  .step .zh{display:block;margin-top:2px;color:#2a3038;}
+  .foot{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:end;margin-top:10px;padding-top:7px;border-top:1px solid var(--line);}
+  .foot .lbl{font-size:9.4px;font-weight:800;letter-spacing:.02em;margin-bottom:1px;}
+  .foot .lbl .zh{font-weight:700;color:#3a4a5a;margin-left:4px;}
+  .who2{font-size:8.9px;line-height:1.45;color:#2a2f36;display:grid;grid-template-columns:1fr 1fr;gap:0 12px;}
+  .who2 .zh{color:#3a424c;border-left:1px dashed var(--line);padding-left:10px;}
+  .stamp{text-align:right;font-size:8.4px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);line-height:1.6;white-space:nowrap;}
+  .pgbreak{display:none;}
+  @media print{
+    html,body{background:#fff;}
+    @page{size:A4;margin:6mm;}
+    .sheet{margin:0;width:100%;min-height:0;padding:8px 6px 3px;box-shadow:none;zoom:.95;}
+    .foot{margin-top:8px;}
+    .pgbreak{display:block;page-break-before:always;height:0;}
+  }
+  @media screen and (max-width:860px){
+    .sheet{width:100%;padding:22px 16px;}
+    .top{flex-direction:column;}
+    .who{text-align:left;white-space:normal;}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <div class="top">
+    <div>
+      <div class="kicker">One-Page Service Brief · n8n · Fixed Fee ｜ 一页纸服务说明 · 固定价</div>
+      <h1>
+        <span>You built it to save time.<br>Let's make sure it still does.</span>
+        <span class="zh">你搭它，是为了省时间。<br>先确认它现在还替你省时间。</span>
+      </h1>
+      <p class="sub">A 3-day, fixed-fee check of the n8n workflow your business already runs on: what it is quietly costing you, what to fix first, and how to keep it reliable without watching it.
+      <span class="zh">给已经上线的 n8n 工作流做一次 3 天、固定价的检查：它正悄悄耗掉你什么、先修哪、以后怎么不用一直盯着也稳。</span></p>
+    </div>
+    <div class="who">
+      <b>LuLu Hsiao</b>
+      AI automation &amp; process consultant<br>
+      One-person company (OPC) · 一人公司<br>
+      Taipei · UTC+8 · EN / 中文
+    </div>
+  </div>
+
+  <div class="lead">
+    <div>You didn't set this up to babysit it. But when a step breaks without telling anyone, the work lands back on your desk: a lead never followed up, an invoice that never got booked, a reply sent to the wrong place. <b>I find those spots first.</b></div>
+    <div class="zh">你搭这条流程，不是想多一个要盯的麻烦。可是哪一步坏了没人吭声，活就又回到你桌上：跟进漏了、发票没入账、回复发错了人。<b>我先把这些地方找出来。</b></div>
+  </div>
+
+  <h2>01 · Where your time and money leak quietly <span class="zh">哪里在悄悄漏时间、漏钱</span></h2>
+  <div class="breaks">
+    <div class="pair"><div><b>Silent failure</b> — a branch errors; no one is told. The record is just gone.</div><div class="zh"><b>出错没人知道</b> —— 某个分支报错，没人收到通知，记录就这么没了。</div></div>
+    <div class="pair"><div><b>Stale keys everywhere</b> — tokens pasted into nodes, shared across people, never rotated.</div><div class="zh"><b>密钥到处放</b> —— 令牌写在节点里、多人共用、从没换过。</div></div>
+    <div class="pair"><div><b>Double entries</b> — one retry writes the lead or invoice twice.</div><div class="zh"><b>重复入账</b> —— 重试一次，线索或发票就多出一条。</div></div>
+    <div class="pair"><div><b>An AI that oversteps</b> — a stray email talks your agent into touching the CRM, without asking anyone.</div><div class="zh"><b>AI 越权</b> —— 一封乱入的邮件，就能让你的 AI 擅自改 CRM，没人被问过。</div></div>
+  </div>
+
+  <h2>02 · Ten things you no longer have to watch yourself <span class="zh">这十件事，你不用再自己盯</span></h2>
+  <div class="checks">
+    <div class="pair"><div><b>01 Trigger security</b> — webhook auth, signatures, replay window.</div><div class="zh"><b>01 入口安全</b> —— 鉴权、签名、防重放。</div></div>
+    <div class="pair"><div><b>02 Credentials</b> — least privilege, encrypted, not hardcoded.</div><div class="zh"><b>02 凭证</b> —— 最小权限、加密、不写死。</div></div>
+    <div class="pair"><div><b>03 Failure paths</b> — error workflow, retries, who gets told.</div><div class="zh"><b>03 失败路径</b> —— 错误流程、重试、通知谁。</div></div>
+    <div class="pair"><div><b>04 Idempotency</b> — safe re-runs, upsert keys.</div><div class="zh"><b>04 幂等</b> —— 重跑不重复、upsert 键。</div></div>
+    <div class="pair"><div><b>05 Concurrency &amp; rate limits</b> — queue mode, caps, throttling.</div><div class="zh"><b>05 并发与限流</b> —— 队列、上限、限速。</div></div>
+    <div class="pair"><div><b>06 AI-node safety</b> — tool allowlist, schema check, spend cap, human approval.</div><div class="zh"><b>06 AI 节点安全</b> —— 工具白名单、结构校验、花费上限、人工审批。</div></div>
+    <div class="pair"><div><b>07 Data hygiene</b> — personal data in run history, retention.</div><div class="zh"><b>07 数据卫生</b> —— 运行历史里的个资与保留期。</div></div>
+    <div class="pair"><div><b>08 Change safety</b> — pinned versions, Git, staging split.</div><div class="zh"><b>08 变更安全</b> —— 版本锁定、Git、测试与正式分开。</div></div>
+    <div class="pair"><div><b>09 Test coverage</b> — three failure scenarios replayed.</div><div class="zh"><b>09 测试覆盖</b> —— 三种故障场景回放。</div></div>
+    <div class="pair"><div><b>10 Handover</b> — runbook, owner, rollback step.</div><div class="zh"><b>10 交接</b> —— 手册、负责人、回滚步骤。</div></div>
+  </div>
+
+  <h2>03 · What ends up in your hands <span class="zh">最后到你手上的东西</span></h2>
+  <div class="deliv">
+    <div class="d"><div class="n">01</div><div class="t"><b>A plain list of what can go wrong</b> — ranked, each tied to the exact node and setting.</div><div class="t zh"><b>一份说人话的风险清单</b> —— 按严重度排好，每条都指到具体节点和设置。</div></div>
+    <div class="d"><div class="n">02</div><div class="t"><b>Fixes ready to hand over</b> — copy-paste parameters and JSON patches.</div><div class="t zh"><b>能直接交给同事的修法</b> —— 可粘贴的参数和 JSON 补丁。</div></div>
+    <div class="d"><div class="n">03</div><div class="t"><b>A recorded 60-minute walkthrough</b> — so you or your developer see what changed and why.</div><div class="t zh"><b>60 分钟录屏讲解</b> —— 你和同事看得到改了什么、为什么。</div></div>
+    <div class="d"><div class="n">04</div><div class="t"><b>A 14-day re-check</b> — the same ten checks re-run on your fix, so you can stop worrying.</div><div class="t zh"><b>14 天复查</b> —— 同一套十项检查再跑一次，让你放心。</div></div>
+  </div>
+
+  <div class="band">
+    <div class="l">
+      <div class="lbl">FIXED FEE · 3 BUSINESS DAYS ｜ 固定价 · 3 个工作日</div>
+      <div class="price">USD 450 <small>/ one workflow ｜ 每条工作流</small></div>
+      <div class="tiny">Launch price <b style="color:var(--ink)">USD 299</b> for the first three clients. Fix engineering USD 45/hr, estimated first. No subscription, no lock-in.
+      <span class="zh">首发价 <b style="color:var(--ink)">USD 299</b>，限前 3 位。修复另计 USD 45/hr，先估价。不绑订阅，不锁死。</span></div>
+    </div>
+    <div class="r">
+      <div class="lbl" style="color:#e5d8b8;">FREE SAMPLE · 24 HOURS ｜ 免费样张 · 24 小时</div>
+      <div class="big">Send one workflow export. Get a one-page list of red flags.<span class="zh">发一份导出的工作流，回你一页红旗清单。</span></div>
+      <div class="tiny">No call required. If it is not useful, delete it.<span class="zh">不用通话；没用删掉就好。</span></div>
+    </div>
+  </div>
+
+  <h2>04 · How to start — about five minutes on your side <span class="zh">怎么开始 —— 你这边大约五分钟</span></h2>
+  <div class="steps">
+    <div class="step"><div class="s">STEP 01</div>Export the workflow JSON; remove live credentials.<span class="zh">导出工作流 JSON，先把真实密钥删掉。</span></div>
+    <div class="step"><div class="s">STEP 02</div>Send it with one sentence: what it should do, and what worries you.<span class="zh">附一句话：它该做什么、你最担心什么。</span></div>
+    <div class="step"><div class="s">STEP 03</div>Within 24h you get a red-flag sample and a scope note. Then you decide.<span class="zh">24 小时内收到红旗样张和范围说明，你再决定。</span></div>
+  </div>
+
+  <div class="foot">
+    <div>
+      <div class="lbl">Who you'll be talking to<span class="zh">跟你对接的人</span></div>
+      <div class="who2">
+        <div>20+ years in process design and internal controls — IPO control cycles, approval matrices, segregation of duties — and 12 ERP/MES implementations across 9 industries. Today I check AI-built automations for weak spots, with open tools like BlackBox (stops risky actions before they happen) and inputguard (rejects bad input loudly). One-person company: you talk to the person doing the work.</div>
+        <div class="zh">20+ 年流程设计与内控经验 —— IPO 内控循环、审批矩阵、职责分离 —— 9 个行业、12 次 ERP/MES 导入。现在专查 AI 搭出来的自动流哪里有破绽，工具开源：BlackBox（危险动作发生前拦住它）、inputguard（坏输入大声报错）。一人公司：跟你对接的就是干活的人。</div>
+      </div>
+    </div>
+    <div class="stamp">中英对照版 · 2026-12-24<br>github.com/luluhsiao99<br>Upwork @luluhsiao99</div>
+  </div>
+
+</div>
+</body>
+</html>
