@@ -64,8 +64,8 @@ matrices, segregation of duties), 12 ERP/MES implementations across 9 industries
 building AI-agent pipelines and guardrail-first tooling. One-person company (OPC):
 you talk to the person who does the work.
 
-In plain words: I go through your AI automation workflow, find the places where it can
-break, silently drop work, or do the wrong thing — and fix them.
+In plain words: in the automation workflows you built with AI, I find the weak spots —
+the places that quietly waste credits and time — and fix them.
 
 ## Evidence, and what it is not
 
