@@ -55,14 +55,14 @@ The same ten checks are offered as a 3-day, fixed-fee review of one workflow you
 run: ranked issue register, fix pack, a 60-minute walkthrough, and a 14-day re-check.
 
 - One-page brief: [`docs/one-pager.pdf`](docs/one-pager.pdf) (HTML: [`docs/one-pager.html`](docs/one-pager.html)) · bilingual EN–中文: [`docs/one-pager-en-zh.pdf`](docs/one-pager-en-zh.pdf)
-- Fixed fee: USD 450 per workflow. Launch price USD 299 for the first three clients.
+- Fixed fee: USD 450 per workflow. Launch price USD 99 for the first three orders.
 - Free sample: send one workflow export (credentials removed) and get a one-page
   red-flag list within 24 hours.
 - Hire / questions: [Upwork @luluhsiao99](https://www.upwork.com/freelancers/~luluhsiao99) · GitHub issues on this repo.
 
 ## Who is behind this
 
-LuLu Hsiao — process design and internal controls (IPO control cycles, approval
+LuLu Hsiao — 20+ years in process design and internal controls (IPO control cycles, approval
 matrices, segregation of duties), 12 ERP/MES implementations across 9 industries, now
 building AI-agent pipelines and guardrail-first tooling. One-person company (OPC):
 you talk to the person who does the work.
