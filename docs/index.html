@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>n8n 工作流体检 · 一页纸 · One-pager</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px 16px;
+    background:#e8eef5;color:#0f2136;
+    font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased}
+  .wrap{width:100%;max-width:660px}
+  .top{background:linear-gradient(120deg,#081f33 0%,#0e3859 55%,#12507c 100%);color:#fff;
+    border-radius:14px 14px 0 0;padding:22px 26px 20px;position:relative;overflow:hidden}
+  .top:after{content:"";position:absolute;left:0;bottom:0;height:4px;width:100%;
+    background:linear-gradient(90deg,#ffb703 0 84px,#2f9bd6 84px 168px,transparent 168px)}
+  .kicker{font-size:10px;letter-spacing:.22em;opacity:.72;font-weight:700;text-transform:uppercase}
+  h1{margin:6px 0 4px;font-size:23px;line-height:1.25;font-weight:800;letter-spacing:.2px}
+  .sub{margin:0;font-size:12.5px;opacity:.85}
+  .motto{margin:12px 0 0;font-size:15px;font-weight:800;color:#ffd76a;letter-spacing:.14em}
+  .cards{background:#fff;border-radius:0 0 14px 14px;box-shadow:0 12px 36px rgba(10,39,64,.16);
+    padding:18px 26px 20px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  a.card{display:block;text-decoration:none;color:inherit;border:1px solid #d7e2ee;border-radius:10px;
+    padding:14px 16px;background:linear-gradient(180deg,#fffaf0,#fff3dc);border-color:#eed08a;
+    transition:transform .12s ease,box-shadow .12s ease}
+  a.card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(10,39,64,.14)}
+  .card .lang{font-size:10px;letter-spacing:.18em;font-weight:800;color:#8a5a1e;text-transform:uppercase}
+  .card .t{font-size:17px;font-weight:800;margin:3px 0 2px}
+  .card .d{font-size:11.5px;color:#5c6470;line-height:1.5}
+  .card .go{margin-top:9px;display:inline-block;font-size:12px;font-weight:800;color:#0a2740}
+  footer{margin-top:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;
+    font-size:10.5px;color:#5c6470;padding:0 4px}
+  footer a{color:#0f4c81;text-decoration:none}
+  footer a:hover{text-decoration:underline}
+  @media (max-width:620px){
+    .cards{grid-template-columns:1fr}
+    h1{font-size:20px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="kicker">N8N WORKFLOW RELIABILITY · ONE-PAGE SERVICE BRIEF</div>
+    <h1>n8n 工作流体检 <span style="font-size:13px;font-weight:600;opacity:.72">Workflow Hardening Audit</span></h1>
+    <p class="sub">同一份一页纸，两个语言版本，点开即看。</p>
+    <div class="motto">◆ 找出问题才能改善问题 ◆</div>
+  </div>
+  <div class="cards">
+    <a class="card" href="one-pager.html">
+      <div class="lang">中文</div>
+      <div class="t">中文版一页纸</div>
+      <div class="d">它解决什么、怎么开始、查什么、交什么、凭什么信我、交什么・多少钱。</div>
+      <span class="go">打开中文版 →</span>
+    </a>
+    <a class="card" href="one-pager-en.html">
+      <div class="lang">English</div>
+      <div class="t">English one-pager</div>
+      <div class="d">Why it matters, how it starts, what gets checked, what you get, the evidence, and the price.</div>
+      <span class="go">Open English version →</span>
+    </a>
+  </div>
+  <footer>
+    <div><a href="https://github.com/luluhsiao99/n8n-workflow-audit">主仓 n8n-workflow-audit</a> · <a href="https://github.com/luluhsiao99/n8n-workflow-audit/blob/main/docs/sample-report.md">体检样张</a></div>
+    <div>联系：<a href="mailto:luluhsiao99@gmail.com">luluhsiao99@gmail.com</a></div>
+  </footer>
+</div>
+</body>
+</html>
