@@ -7,6 +7,9 @@ fixes, and a handover you keep. This repo is the public toolkit behind the audit
 **skill** (`SKILL.md`) plus a **zero-dependency Python checker** that reads an exported
 workflow JSON and produces a ranked finding table.
 
+**See a real sample report:** [`docs/sample-report.md`](docs/sample-report.md) — the checker's full
+output on the bundled deliberately-flawed example (12 findings: 4 high / 6 medium / 2 low).
+
 ## Quick start
 
 ```bash
@@ -97,6 +100,7 @@ examples/sample_workflow.json Deliberately flawed sample
 docs/one-pager.pdf            Service one-page brief
 docs/one-pager.html           Same, as HTML
 docs/one-pager-en-zh.pdf      Bilingual (EN–中文) one-pager
+docs/sample-report.md         Full checker output on the flawed sample
 ```
 
 ## Limits
