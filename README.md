@@ -56,6 +56,7 @@ ranked issue register, fix pack, a walkthrough, and a re-check. Scope, current p
 and turnaround are stated on the one-page brief. The brief is the single source of
 truth and is updated in place, so these links stay valid.
 
+- Service home (bilingual overview): <https://luluhsiao99.github.io/n8n-workflow-audit/> — the full page; the one-page briefs below are the short version.
 - One-page brief (online): [中文版](https://luluhsiao99.github.io/n8n-workflow-audit/one-pager.html) · [English](https://luluhsiao99.github.io/n8n-workflow-audit/one-pager-en.html) — source: [`docs/one-pager.html`](docs/one-pager.html), [`docs/one-pager-en.html`](docs/one-pager-en.html).
 - Earlier layout, kept for the record: [`docs/one-pager-en-zh.html`](docs/one-pager-en-zh.html), [`docs/one-pager.pdf`](docs/one-pager.pdf), [`docs/one-pager-en-zh.pdf`](docs/one-pager-en-zh.pdf) — archived; its wording differs from the current brief.
 - Free sample: send one workflow export (credentials removed) and get a short red-flag list back.

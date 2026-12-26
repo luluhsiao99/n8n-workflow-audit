@@ -1,70 +1,569 @@
 <!DOCTYPE html>
-<html lang="zh-Hans">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>n8n 工作流体检 · 一页纸 · One-pager</title>
+<title>n8n Workflow Hardening Audit · 找出问题才能改善问题 · LuLu Hsiao</title>
+<meta name="description" content="Worked last week. Silent now? Send one exported n8n workflow JSON: free within 24 hours, the 3 likeliest break points. Full audit: 10 checks, severity-ranked fix list, 60-minute walkthrough, 14-day retest. USD 450, launch USD 99 for the first 3 orders.">
 <style>
-  *{box-sizing:border-box}
-  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px 16px;
-    background:#e8eef5;color:#0f2136;
-    font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
-    -webkit-font-smoothing:antialiased}
-  .wrap{width:100%;max-width:660px}
-  .top{background:linear-gradient(120deg,#081f33 0%,#0e3859 55%,#12507c 100%);color:#fff;
-    border-radius:14px 14px 0 0;padding:22px 26px 20px;position:relative;overflow:hidden}
-  .top:after{content:"";position:absolute;left:0;bottom:0;height:4px;width:100%;
-    background:linear-gradient(90deg,#ffb703 0 84px,#2f9bd6 84px 168px,transparent 168px)}
-  .kicker{font-size:10px;letter-spacing:.22em;opacity:.72;font-weight:700;text-transform:uppercase}
-  h1{margin:6px 0 4px;font-size:23px;line-height:1.25;font-weight:800;letter-spacing:.2px}
-  .sub{margin:0;font-size:12.5px;opacity:.85}
-  .motto{margin:12px 0 0;font-size:15px;font-weight:800;color:#ffd76a;letter-spacing:.14em}
-  .cards{background:#fff;border-radius:0 0 14px 14px;box-shadow:0 12px 36px rgba(10,39,64,.16);
-    padding:18px 26px 20px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  a.card{display:block;text-decoration:none;color:inherit;border:1px solid #d7e2ee;border-radius:10px;
-    padding:14px 16px;background:linear-gradient(180deg,#fffaf0,#fff3dc);border-color:#eed08a;
-    transition:transform .12s ease,box-shadow .12s ease}
-  a.card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(10,39,64,.14)}
-  .card .lang{font-size:10px;letter-spacing:.18em;font-weight:800;color:#8a5a1e;text-transform:uppercase}
-  .card .t{font-size:17px;font-weight:800;margin:3px 0 2px}
-  .card .d{font-size:11.5px;color:#5c6470;line-height:1.5}
-  .card .go{margin-top:9px;display:inline-block;font-size:12px;font-weight:800;color:#0a2740}
-  footer{margin-top:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;
-    font-size:10.5px;color:#5c6470;padding:0 4px}
-  footer a{color:#0f4c81;text-decoration:none}
-  footer a:hover{text-decoration:underline}
-  @media (max-width:620px){
-    .cards{grid-template-columns:1fr}
-    h1{font-size:20px}
+  :root{
+    --ink:#171a1f; --ink2:#2a2f36; --muted:#5c6470; --line:#dcdfe3; --soft:#f4f5f3;
+    --accent:#1d3c57; --accent2:#8a5a1e; --bad:#8f3325; --ok:#2c6350; --paper:#e9eae6; --card:#ffffff;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Inter","Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:15.5px;line-height:1.62;-webkit-font-smoothing:antialiased;}
+  .page{max-width:960px;margin:26px auto 40px;background:var(--card);box-shadow:0 1px 0 rgba(0,0,0,.04),0 18px 50px rgba(20,25,35,.10);}
+  .pad{padding:0 54px;}
+  a{color:var(--accent);}
+  code,.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.9em;}
+
+  /* top bar */
+  .bar{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 54px;border-bottom:1px solid var(--line);flex-wrap:wrap;}
+  .brand{font-weight:700;letter-spacing:.02em;font-size:14px;}
+  .brand span{color:var(--muted);font-weight:500;}
+  .nav{display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:13px;}
+  .nav a{text-decoration:none;color:var(--ink2);}
+  .nav a:hover{text-decoration:underline;}
+  .lang{border:1px solid var(--line);border-radius:3px;overflow:hidden;display:inline-flex;}
+  .lang button{border:0;background:#fff;padding:4px 10px;font-size:12px;cursor:pointer;color:var(--muted);font-family:inherit;}
+  .lang button[aria-pressed="true"]{background:var(--ink);color:#fff;}
+
+  /* hero */
+  .hero{padding:56px 54px 40px;border-bottom:1px solid var(--line);}
+  .kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent2);font-weight:800;}
+  h1{font-family:Georgia,"Times New Roman",serif;font-size:46px;line-height:1.1;margin:14px 0 16px;letter-spacing:-.4px;font-weight:700;}
+  .hero .lead{font-size:19px;line-height:1.5;margin:0 0 12px;color:var(--ink);max-width:720px;font-weight:600;}
+  .hero .sub{font-size:15.5px;color:var(--muted);margin:0 0 24px;max-width:700px;}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 24px;}
+  .btn{display:inline-block;text-decoration:none;padding:12px 20px;border-radius:3px;font-weight:700;font-size:15px;line-height:1.3;}
+  .btn.primary{background:var(--ink);color:#f4f1e8;border:1.5px solid var(--ink);}
+  .btn.primary:hover{background:var(--accent);border-color:var(--accent);}
+  .btn.ghost{border:1.5px solid var(--ink);color:var(--ink);}
+  .btn.ghost:hover{background:var(--soft);}
+  .facts{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;color:var(--ink2);border-top:1px solid var(--line);padding-top:16px;margin:0;list-style:none;padding-left:0;}
+  .facts li:before{content:"— ";color:var(--accent2);}
+
+  /* sections */
+  section{padding:40px 54px;border-bottom:1px solid var(--line);}
+  h2{font-family:Georgia,"Times New Roman",serif;font-size:29px;line-height:1.2;margin:0 0 6px;letter-spacing:-.2px;}
+  .sec-kicker{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:800;margin-bottom:6px;}
+  .sec-sub{color:var(--muted);margin:0 0 22px;max-width:760px;}
+
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .card{background:var(--soft);border:1px solid #e6e8e1;border-radius:3px;padding:14px 16px;}
+  .card b{display:block;font-size:14.5px;margin-bottom:3px;}
+  .card span{display:block;font-size:13px;color:var(--ink2);line-height:1.5;}
+  .card .n{font-size:10px;font-weight:800;letter-spacing:.14em;color:var(--accent2);margin-bottom:6px;display:block;}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .step{border-top:2px solid var(--accent);padding-top:10px;font-size:13.5px;line-height:1.55;}
+  .step .s{display:block;font-size:10px;letter-spacing:.16em;font-weight:800;color:var(--accent2);margin-bottom:4px;}
+  .step b{display:block;font-size:15px;margin-bottom:4px;}
+
+  /* sample report */
+  .sheet{background:#fbfbf8;border:1.5px solid var(--ink);padding:22px 24px;border-radius:2px;}
+  .sheet-top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px;}
+  .stats{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:13px;}
+  .pill{display:inline-block;padding:3px 9px;border-radius:2px;font-size:11px;font-weight:800;letter-spacing:.06em;white-space:nowrap;}
+  .pill.high{background:#f6ddd7;color:var(--bad);}
+  .pill.med{background:#f5e8c9;color:#7a5510;}
+  .pill.low{background:#e3e9ee;color:var(--accent);}
+  .flag{border-top:1px solid var(--line);padding:13px 0;}
+  .flag:first-of-type{border-top:0;}
+  .flag .row{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:4px;}
+  .flag .chk{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--accent);font-weight:700;}
+  .flag .node{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;background:#eef0ea;padding:1px 6px;border-radius:2px;}
+  .flag .t{font-weight:700;font-size:15px;}
+  .flag p{margin:3px 0;font-size:13.5px;color:var(--ink2);}
+  .flag p b{color:var(--ink);}
+  .tiny{font-size:12.5px;color:var(--muted);line-height:1.55;}
+  .note{border-left:3px solid var(--accent2);background:#faf7ee;padding:10px 14px;font-size:13px;color:var(--ink2);margin-top:14px;}
+
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin:6px 0;}
+  th,td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left;}
+  th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:800;border-bottom:1.5px solid var(--ink);}
+  tr:last-child td{border-bottom:none;}
+  td.c,th.c{white-space:nowrap;}
+
+  .pricebox{border:1.5px solid var(--ink);border-radius:2px;padding:20px 22px;display:flex;flex-direction:column;gap:8px;}
+  .pricebox.dark{background:var(--ink);color:#f2efe6;border-color:var(--ink);}
+  .pricebox.dark .tiny,.pricebox.dark li{color:#c9c4b5;}
+  .pricebox .plabel{font-size:10.5px;letter-spacing:.14em;font-weight:800;color:var(--accent2);}
+  .pricebox.dark .plabel{color:#e2b36a;}
+  .price{font-family:Georgia,serif;font-size:34px;line-height:1.05;}
+  .price small{font-family:"Inter",Arial,sans-serif;font-size:13px;font-weight:500;letter-spacing:.01em;opacity:.78;}
+  .pricebox ul{margin:2px 0 0;padding-left:18px;font-size:13px;line-height:1.6;}
+
+  details{border-bottom:1px solid var(--line);padding:12px 0;}
+  details summary{cursor:pointer;font-weight:700;font-size:15px;list-style:none;}
+  details summary::-webkit-details-marker{display:none;}
+  details summary:before{content:"+ ";color:var(--accent2);font-weight:800;}
+  details[open] summary:before{content:"– ";}
+  details p{margin:8px 0 0;font-size:13.5px;color:var(--ink2);}
+
+  .contact{background:var(--ink);color:#f2efe6;padding:44px 54px;}
+  .contact h2{color:#fff;}
+  .contact p{color:#c9c4b5;max-width:640px;}
+  .contact .btn.primary{background:#f2efe6;color:var(--ink);border-color:#f2efe6;}
+  .contact .btn.primary:hover{background:#fff;}
+  .contact a{color:#e2b36a;}
+  .contact .links{display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px;margin-top:18px;}
+  footer{padding:18px 54px;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#fff;}
+
+  .hero .gold{font-family:Georgia,"Times New Roman",serif;font-size:20px;letter-spacing:.05em;color:var(--accent2);font-weight:700;margin:0 0 10px;}
+  a.ev{display:block;text-decoration:none;color:inherit;}
+  a.ev:hover{border-color:var(--accent);}
+  a.ev .go{display:block;color:var(--accent);font-weight:700;font-size:12px;margin-top:6px;}
+  .pricebox p{margin:0;}
+  @media (max-width:760px){
+    .pad,.bar,.hero,section,.contact,footer{padding-left:22px;padding-right:22px;}
+    h1{font-size:33px;}
+    .grid4,.grid3,.grid2,.steps{grid-template-columns:1fr;}
+    .page{margin:0;}
+  }
+  @media print{
+    body{background:#fff;}
+    .page{box-shadow:none;margin:0;max-width:none;}
+    .bar{display:none;}
+    section{padding:20px 0;break-inside:avoid;}
+    .hero{padding:20px 0;}
   }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="top">
-    <div class="kicker">N8N WORKFLOW RELIABILITY · ONE-PAGE SERVICE BRIEF</div>
-    <h1>n8n 工作流体检 <span style="font-size:13px;font-weight:600;opacity:.72">Workflow Hardening Audit</span></h1>
-    <p class="sub">同一份一页纸，两个语言版本，点开即看。</p>
-    <div class="motto">◆ 找出问题才能改善问题 ◆</div>
+<div class="page">
+
+<!-- ===================== ENGLISH ===================== -->
+<div data-lang="en">
+
+  <div class="bar">
+    <div class="brand">LuLu Hsiao <span>· n8n Workflow Hardening Audit</span></div>
+    <nav class="nav" aria-label="Main">
+      <a href="#sample">Sample report</a>
+      <a href="#checks">10 checks</a>
+      <a href="#evidence">Evidence</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#contact">Contact</a>
+      <a href="one-pager-en.html">One-pager</a>
+      <span class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang-btn="zh" aria-pressed="false">中文</button>
+      </span>
+    </nav>
   </div>
-  <div class="cards">
-    <a class="card" href="one-pager.html">
-      <div class="lang">中文</div>
-      <div class="t">中文版一页纸</div>
-      <div class="d">它解决什么、怎么开始、查什么、交什么、凭什么信我、交什么・多少钱。</div>
-      <span class="go">打开中文版 →</span>
-    </a>
-    <a class="card" href="one-pager-en.html">
-      <div class="lang">English</div>
-      <div class="t">English one-pager</div>
-      <div class="d">Why it matters, how it starts, what gets checked, what you get, the evidence, and the price.</div>
-      <span class="go">Open English version →</span>
-    </a>
+
+  <div class="hero">
+    <div class="kicker">N8N WORKFLOW HARDENING AUDIT · FIXED FEE · ONE WORKFLOW</div>
+    <h1>Worked last week.<br>Silent now?</h1>
+    <p class="gold">◆ You can&rsquo;t fix what you can&rsquo;t see ◆</p>
+    <p class="lead">Never the tools — the brain running them.</p>
+    <p class="sub">I take the n8n workflow you already run, show what&rsquo;s exposed, add the guardrails, and write it down so the next person can follow. Send the exported JSON (credentials removed): free, within 24 hours, the 3 likeliest break points, each with the exact node and a one-line fix. Full audit: 10 checks, a severity-ranked fix list, a 60-minute walkthrough, and a 14-day retest.</p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:luluhsiao99@gmail.com?subject=n8n%20workflow%20checkup%20-%20free%20look%20at%203%20red%20flags&amp;body=Hi%20LuLu%2C%0A%0AHere%20is%20my%20exported%20n8n%20workflow%20JSON%20(live%20credentials%20removed)%2C%20as%20an%20attachment.%0A%0AWhat%20it%20should%20do%3A%20%0AWhat%20worries%20me%20most%3A%20%0A%0AThanks!">Send JSON → 3 red flags free</a>
+      <a class="btn ghost" href="#sample">See a real sample report</a>
+    </div>
+    <ul class="facts">
+      <li>10 checks</li>
+      <li>12 findings in the sample</li>
+      <li>Free: 3 red flags in 24 h</li>
+      <li>USD 450 / workflow · launch USD 99 for the first 3 orders</li>
+      <li>Remote · Taipei UTC+8 · EN / 中文</li>
+    </ul>
+  </div>
+
+  <section id="leaks">
+    <div class="sec-kicker">What it fixes · WHY</div>
+    <h2>Where your time and money leak quietly</h2>
+    <p class="sec-sub">You didn&rsquo;t set this up to babysit it. When a step breaks without telling anyone, the work lands back on your desk.</p>
+    <div class="grid2">
+      <div class="card"><b>A flow stops. Nobody knows.</b><span>No error alert, so a failed node just sits there until a customer asks. &ldquo;Continue on error&rdquo; is worse: node red, flow still green.</span></div>
+      <div class="card"><b>One rerun, one duplicate</b><span>The same message twice, no dedupe: an extra CRM row, an extra email — and no way to tell which run did it.</span></div>
+      <div class="card"><b>Plaintext keys, open URLs</b><span>API keys typed into node params: one export, one forward, and the key goes with it. URLs built from upstream data become someone else&rsquo;s door (SSRF).</span></div>
+      <div class="card"><b>Compute burns out, no idea where</b><span>AI nodes with no cap, retries billed again. We&rsquo;ve been there: 7 retries burned over half a day&rsquo;s compute in 3 hours; 1,390 billing rows and an appeal to get it back.</span></div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="sec-kicker">How it works · STEPS</div>
+    <h2>About five minutes on your side</h2>
+    <p class="sec-sub">No call required to start. No instance access. No credentials.</p>
+    <div class="steps">
+      <div class="step"><span class="s">STEP 01</span><b>Send me the JSON</b>Export the workflow from n8n (menu → Download) — <strong>remove credentials first</strong>. Read-only static scan: no access to your instance, no data change. Email it or open a GitHub issue.</div>
+      <div class="step"><span class="s">STEP 02</span><b>3 red flags, free</b>Within 24 hours you get the 3 most urgent issues: which node, why it&rsquo;s risky, how to fix it. Whether a full audit is worth it — you decide after reading.</div>
+      <div class="step"><span class="s">STEP 03</span><b>Full audit · fixed</b>All 10 checks in a severity-ranked fix list; a 60-minute walkthrough; one retest within 14 days — to see the issues are really gone.</div>
+    </div>
+  </section>
+
+  <section id="sample">
+    <div class="sec-kicker">Sample report</div>
+    <h2>A real output, not a mockup</h2>
+    <p class="sec-sub">Sample workflow &ldquo;Quote Request Intake (deliberately flawed)&rdquo;, run through the open checker with <code>python scripts/audit_workflow.py examples/sample_workflow.json</code>.</p>
+
+    <div class="sheet">
+      <div class="sheet-top">
+        <div><strong style="font-family:Georgia,serif;font-size:19px;">n8n workflow audit — Quote Request Intake</strong><div class="tiny">sample — deliberately flawed · static checks on the exported JSON</div></div>
+        <div class="stats"><strong>Findings: 12</strong><span class="pill high">4 HIGH</span><span class="pill med">6 MED</span><span class="pill low">2 LOW</span></div>
+      </div>
+
+      <div class="flag">
+        <div class="row"><span class="pill high">HIGH</span><span class="chk">trigger-security</span><span class="node">Quote Webhook</span></div>
+        <div class="t">Public webhook accepts unauthenticated requests</div>
+        <p><b>Why it matters:</b> this webhook has no Header Auth, Basic Auth or n8n credential configured. Anyone who discovers the URL can post arbitrary JSON into the workflow.</p>
+        <p><b>Fix:</b> enable Header Auth or Basic Auth on the webhook node, or verify an HMAC signature in the next node and fail closed.</p>
+      </div>
+      <div class="flag">
+        <div class="row"><span class="pill high">HIGH</span><span class="chk">code-safety</span><span class="node">Parse Request</span></div>
+        <div class="t">Code node: eval()</div>
+        <p><b>Why it matters:</b> the code in this node matches a risky pattern. Code nodes run in the n8n process with access to workflow data.</p>
+        <p><b>Fix:</b> avoid dynamic code execution and env access; pass inputs explicitly and use HTTP Request nodes for outbound calls.</p>
+      </div>
+      <div class="flag">
+        <div class="row"><span class="pill high">HIGH</span><span class="chk">failure-paths</span><span class="node">(workflow)</span></div>
+        <div class="t">No error workflow configured</div>
+        <p><b>Why it matters:</b> when a run fails, nobody is notified unless a separate error workflow is set in Workflow Settings.</p>
+        <p><b>Fix:</b> create a tiny error workflow (Error Trigger → Slack / Email / Heartbeat) and attach it here.</p>
+      </div>
+      <div class="flag">
+        <div class="row"><span class="pill high">HIGH</span><span class="chk">credentials</span><span class="node">Save to CRM</span></div>
+        <div class="t">Possible hardcoded secret (OpenAI-style key)</div>
+        <p><b>Why it matters:</b> a key-shaped string sits in a node parameter, not in a named credential.</p>
+        <p><b>Fix:</b> move it to a named credential (or an environment variable referenced through a credential) and rotate the key.</p>
+      </div>
+      <p class="tiny" style="margin-top:8px;">Also found: 6 medium (env access from a Code node, HTTP node without retry, HTTP auth declared with no credential attached, URL built from upstream data, AI agent without a structured output parser, node continues after failure) and 2 low (AI agent guardrails to confirm, full execution payloads retained).</p>
+    </div>
+
+    <div class="note"><strong>What this report cannot see:</strong> static checks read the exported JSON only. Runtime logs, credential scopes in the provider, queue mode and instance settings, and whether a human really approves before a send or write — none of these are verifiable from an export, and the report says so instead of implying they were checked.</div>
+    <p class="tiny" style="margin-top:12px;">Read the full public sample: <a href="sample-report.md">sample-report.md ↗</a> · Re-run the 12 yourself: <code>python scripts/audit_workflow.py examples/sample_workflow.json</code> · Checklist and checker: <a href="https://github.com/luluhsiao99/n8n-workflow-audit" rel="noopener">github.com/luluhsiao99/n8n-workflow-audit</a></p>
+  </section>
+
+  <section id="checks">
+    <div class="sec-kicker">The public standard · WHAT I CHECK</div>
+    <h2>The ten checks</h2>
+    <p class="sec-sub">The standard is public. What you pay for is the judgment, the evidence from your export, and the fix list in priority order.</p>
+    <table>
+      <tr><th>#</th><th>Check</th><th>Passes when</th><th class="c">Severity if it fails</th></tr>
+      <tr><td>1</td><td><strong>Trigger auth</strong></td><td>Webhook uses Header/Basic/n8n credential auth, or an HMAC check fails closed</td><td class="c">HIGH if <code>none</code></td></tr>
+      <tr><td>2</td><td><strong>Credential handling</strong></td><td>No secret in parameters; named credentials attached; least scope</td><td class="c">HIGH hardcoded · MED otherwise</td></tr>
+      <tr><td>3</td><td><strong>Failure paths</strong></td><td>Error workflow attached; retries with backoff on HTTP; no silent continue on write/send nodes</td><td class="c">HIGH if none · MED otherwise</td></tr>
+      <tr><td>4</td><td><strong>Idempotency</strong></td><td>Upsert key, dedupe set or run id makes a repeated delivery harmless</td><td class="c">MED</td></tr>
+      <tr><td>5</td><td><strong>Concurrency &amp; limits</strong></td><td>Concurrency bounded; third-party rate limits respected; no overlapping cron</td><td class="c">MED</td></tr>
+      <tr><td>6</td><td><strong>AI node safety</strong></td><td>Tools allowlisted; structured output parser on; spend/rate cap; human approval before side effects</td><td class="c">MED (HIGH if untrusted input reaches a tool)</td></tr>
+      <tr><td>7</td><td><strong>Data hygiene</strong></td><td>Retention set; no PII or tokens in execution history or logs</td><td class="c">LOW–MED</td></tr>
+      <tr><td>8</td><td><strong>Change safety</strong></td><td>Workflow in version control; node versions pinned; a way to test before prod</td><td class="c">MED</td></tr>
+      <tr><td>9</td><td><strong>Test coverage</strong></td><td>Timeout, bad input and duplicate delivery were each replayed</td><td class="c">MED</td></tr>
+      <tr><td>10</td><td><strong>Handover</strong></td><td>Owner named; rollback step; what to check when it breaks</td><td class="c">LOW–MED</td></tr>
+    </table>
+    <p class="tiny" style="margin-top:10px;">Items 4, 5, 8, 9 and 10 are marked <em>manual</em> in the public checklist: they need a question answered, not just a string match. Scope, stated plainly: a static scan can&rsquo;t see runtime logs, real credential permissions, whether tools are truly restricted, or whether a human really approves — those four are listed as &ldquo;needs your confirmation&rdquo;, not pretended to be checked.</p>
+  </section>
+
+  <section id="evidence">
+    <div class="sec-kicker">Why trust me · SAMPLE &amp; EVIDENCE</div>
+    <h2>Who you&rsquo;ll be talking to</h2>
+    <p class="sec-sub"><strong>LuLu Hsiao</strong> — AI agent &amp; process consultant, one-person company, Taipei (UTC+8). 20+ years in process &amp; internal-control consulting: IPO internal-control cycles, approval matrices, segregation of duties, PMP; 9 industries, 12 ERP/MES rollouts. Audit points spotted by eye first — what should block, what leaves no trace, what fails silently — then confirmed by the 10 checks. One person, no subcontracting; every line in the report matches a line in your export.</p>
+    <div class="grid2">
+      <a class="card ev" href="sample-report.md" target="_blank" rel="noopener"><span class="n">N8N AUDIT · 12 FINDINGS</span><b>No auth, no error alerts, no dedupe</b><span>A deliberately flawed export yields 12 gaps (4 high · 6 medium · 2 low), re-runnable with the public checker.</span><span class="go">sample-report.md ↗</span></a>
+      <a class="card ev" href="https://github.com/luluhsiao99/BlackBox/blob/main/RUN_EVIDENCE_T40.md" target="_blank" rel="noopener"><span class="n">BLACKBOX · 22 TRAPS RUN</span><b>22 attack patterns vs the defense line</b><span>15 blocked, 5 blocked + flagged as bad data, 2 benign; gaps 0; 37 tests pass. One-action kill switch.</span><span class="go">RUN_EVIDENCE_T40.md ↗</span></a>
+      <a class="card ev" href="https://github.com/luluhsiao99/inputguard/blob/main/JUDGE_PROBES.md" target="_blank" rel="noopener"><span class="n">INPUTGUARD · 27/27 + 17/17</span><b>My own questions to find blind spots</b><span>27 held-out cases, 17 adversarial probes, all caught; gaps 0; 124 tests pass.</span><span class="go">JUDGE_PROBES.md ↗</span></a>
+      <a class="card ev" href="https://github.com/BYTEX-TRADE/bytex/pull/2901" target="_blank" rel="noopener"><span class="n">BYTEX OPEN SOURCE · PR #2901</span><b>Someone else&rsquo;s trading repo, missing indicator</b><span>TEMA added; 9 targeted + 527 repo tests pass; Bybit testnet config also fixed (#2859).</span><span class="go">PR #2901 ↗</span></a>
+    </div>
+    <p class="tiny" style="margin-top:10px;">The four samples are real runs of my own code; originals are public, click to verify. Most suites were run from a local checkout and the logs live in each repo — not as green check marks on GitHub Actions.</p>
+  </section>
+
+  <section id="pricing">
+    <div class="sec-kicker">What you get · What it costs</div>
+    <h2>Fixed fee. No subscription. No lock-in.</h2>
+    <p class="sec-sub">One workflow. The report is yours to hand to your own developer if you prefer.</p>
+    <div class="grid2">
+      <div class="pricebox dark">
+        <div class="plabel">FULL AUDIT · FIXED FEE</div>
+        <div class="price">USD 450 <small>/ one workflow</small></div>
+        <div class="tiny"><strong style="color:#e2b36a;">Launch price USD 99 for the first three orders</strong> — in exchange for one anonymised before/after case note.</div>
+        <ul>
+          <li>All 10 checks on one running workflow</li>
+          <li>Severity-ranked fix list — every finding tied to the exact node and setting</li>
+          <li>Fix pack — copy-paste parameters and JSON patches</li>
+          <li>60-minute recorded walkthrough</li>
+          <li>14-day retest on your fixes</li>
+        </ul>
+        <div class="tiny">The doc and scripts are yours — re-run them after fixes. Done-for-you fixes quoted per item, estimated before any work starts. One workflow per audit; I do not take over your production instance.</div>
+        <div class="tiny"><strong style="color:#e2b36a;">Compute check</strong> — one page in the report: the scan uses 0 tokens (0.002 s, 79 lines on the sample), which step uses AI, total burn; no extra compute fee.</div>
+      </div>
+      <div class="pricebox">
+        <div class="plabel">FREE SAMPLE · 24 HOURS</div>
+        <div class="price">USD 0</div>
+        <p style="margin:2px 0 0;font-size:14.5px;"><strong>3 heaviest red flags, back within 24 hours.</strong></p>
+        <ul>
+          <li>3 red flags: node, why it matters, severity, one-line fix</li>
+          <li>No call required</li>
+          <li>No instance access; no credentials</li>
+          <li>If it&rsquo;s not useful, delete it</li>
+        </ul>
+        <p class="tiny" style="margin:0;">Send to <a href="mailto:luluhsiao99@gmail.com">luluhsiao99@gmail.com</a> — or use the button below and we start from your email.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="sec-kicker">Questions</div>
+    <h2>Before you send</h2>
+    <details><summary>Do I have to send credentials or give you access?</summary><p>No. Send the workflow JSON exported from n8n (menu → Download) with live credentials removed. I never ask for account access or API keys, and I do not connect to your instance.</p></details>
+    <details><summary>What if the three flags don&rsquo;t match what worries me?</summary><p>Then the sample was free and you owe nothing. If none of the three flags is relevant to you, keep it as a second look and no reply is needed.</p></details>
+    <details><summary>Can you also implement the fixes?</summary><p>Yes — done-for-you fixes are quoted per item, estimated before any work starts. The audit report is written so your own developer can apply them instead, if you prefer.</p></details>
+    <details><summary>Which workflows does this cover?</summary><p>n8n workflows, especially ones built with AI (AI Agent / LangChain nodes, Code nodes, webhooks, HTTP requests, CRM writes). One workflow per audit.</p></details>
+    <details><summary>What do you need from me to start?</summary><p>Two things: the exported workflow JSON (no live credentials), and one sentence on what the workflow should do and what worries you most.</p></details>
+    <details><summary>Do you use AI on my workflow — and what does it cost?</summary><p>The static scan is a local script: no network, no model, 0 tokens (0.002 s and 79 lines on the sample). AI only helps read the export and write the report; the compute-check page in the report states which step used AI and the total burn. No extra compute fee.</p></details>
+  </section>
+
+  <div class="contact" id="contact">
+    <div class="sec-kicker" style="color:#e2b36a;">Start here</div>
+    <h2>Send one export. Get three red flags.</h2>
+    <p>Email is enough. Attach the exported JSON (credentials removed), add one sentence about what worries you, and you&rsquo;ll get the 3 likeliest break points within 24 hours. Not worth it? We stop there.</p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:luluhsiao99@gmail.com?subject=n8n%20workflow%20checkup%20-%20free%20look%20at%203%20red%20flags&amp;body=Hi%20LuLu%2C%0A%0AHere%20is%20my%20exported%20n8n%20workflow%20JSON%20(live%20credentials%20removed)%2C%20as%20an%20attachment.%0A%0AWhat%20it%20should%20do%3A%20%0AWhat%20worries%20me%20most%3A%20%0A%0AThanks!">Email the workflow export</a>
+      <a class="btn ghost" style="border-color:#f2efe6;color:#f2efe6;" href="#sample">Re-read the sample report</a>
+    </div>
+    <div class="links">
+      <a href="mailto:luluhsiao99@gmail.com">luluhsiao99@gmail.com</a>
+      <a href="one-pager-en.html">One-pager (EN)</a>
+      <a href="sample-report.md">sample-report.md</a>
+      <a href="https://github.com/luluhsiao99/n8n-workflow-audit" rel="noopener">n8n-workflow-audit</a>
+      <a href="https://github.com/luluhsiao99" rel="noopener">GitHub profile</a>
+      <a href="https://www.freelancer.com/portfolio-items/13805753-n8n-workflow-hardening-audit" rel="noopener">Freelancer portfolio</a>
+    </div>
   </div>
   <footer>
-    <div><a href="https://github.com/luluhsiao99/n8n-workflow-audit">主仓 n8n-workflow-audit</a> · <a href="https://github.com/luluhsiao99/n8n-workflow-audit/blob/main/docs/sample-report.md">体检样张</a></div>
-    <div>联系：<a href="mailto:luluhsiao99@gmail.com">luluhsiao99@gmail.com</a></div>
+    <span>© 2026 LuLu Hsiao · Taipei · UTC+8 · EN / 中文</span>
+    <span>n8n Workflow Hardening Audit · fixed fee per workflow · home v0.2 · 2026-12-26</span>
   </footer>
 </div>
+
+<!-- ===================== 中文 ===================== -->
+<div data-lang="zh" hidden>
+
+  <div class="bar">
+    <div class="brand">LuLu Hsiao（蕭如秀）<span>· n8n Workflow Hardening Audit</span></div>
+    <nav class="nav" aria-label="主要">
+      <a href="#zh-sample">样张报告</a>
+      <a href="#zh-checks">十项检查</a>
+      <a href="#zh-evidence">证据</a>
+      <a href="#zh-pricing">价格</a>
+      <a href="#zh-contact">联系</a>
+      <a href="one-pager.html">一页纸</a>
+      <span class="lang" role="group" aria-label="语言">
+        <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang-btn="zh" aria-pressed="true">中文</button>
+      </span>
+    </nav>
+  </div>
+
+  <div class="hero">
+    <div class="kicker">N8N WORKFLOW HARDENING AUDIT · 固定价 · 一条 workflow</div>
+    <h1>上周还好的 n8n 流，<br>这周不吭声了？</h1>
+    <p class="gold">◆ 找出问题才能改善问题 ◆</p>
+    <p class="lead">从来缺的不是工具，是指挥工具的大脑。</p>
+    <p class="sub">不搭新的，只把已经跑起来的那条 n8n 流查清楚、补上拦截、交代明白，让下一个人接手也看得懂。把导出的 JSON（先删凭证）发我：24 小时内免费告诉你 3 个最可能坏在哪，每条写明哪个节点、为什么、怎么改。全审＝10 项检查、按严重度排好的修复清单、60 分钟走查、14 天复测。</p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:luluhsiao99@gmail.com?subject=%E5%85%8D%E8%B4%B9%20n8n%20%E7%BA%A2%E6%97%97%E6%A0%B7%E5%BC%A0%E7%94%B3%E8%AF%B7%20%EF%BC%88%E7%94%9F%E6%88%90%E7%9A%84%20workflow%20JSON%EF%BC%89&amp;body=LuLu%20%E5%A5%BD%EF%BC%8C%0A%0A%E9%99%84%E4%BB%B6%E6%98%AF%E6%88%91%E5%AF%BC%E5%87%BA%E7%9A%84%20n8n%20workflow%20JSON%EF%BC%88%E5%B7%B2%E7%A7%BB%E9%99%A4%20live%20%E5%87%AD%E6%8D%AE%EF%BC%89%E3%80%82%0A%0A%E5%AE%83%E5%BA%94%E8%AF%A5%E8%B4%9F%E8%B4%A3%EF%BC%9A%20%0A%E6%88%91%E6%9C%80%E6%8B%85%E5%BF%83%E7%9A%84%EF%BC%9A%20%0A%0A%E8%B0%A2%E8%B0%A2%EF%BC%81">发 JSON，免费看 3 个红旗 →</a>
+      <a class="btn ghost" href="#zh-sample">看一份真实样张报告</a>
+    </div>
+    <ul class="facts">
+      <li>10 项检查</li>
+      <li>样张 12 条发现</li>
+      <li>24 小时免费回 3 个红旗</li>
+      <li>USD 450 / 一条 workflow · 首发 USD 99 限前 3 单</li>
+      <li>远程 · 台北 UTC+8 · 中英</li>
+    </ul>
+  </div>
+
+  <section>
+    <div class="sec-kicker">它解决什么 · WHY</div>
+    <h2>时间与积分，是在哪里悄悄漏掉的</h2>
+    <p class="sec-sub">你搭自动流不是为了伺候它。当某一步坏了却不吭声，活就回到你桌上。</p>
+    <div class="grid2">
+      <div class="card"><b>流停了，没人知道</b><span>没设出错通知，节点报错就停在那，直到客户来问。更坑的是设成「出错也继续」：节点红了，整条流看着还是绿的。</span></div>
+      <div class="card"><b>重跑一次，多写一条</b><span>同一条消息来两次，没有去重：CRM 多一行、确认信多发一封，还查不出是哪一次。</span></div>
+      <div class="card"><b>密码明文、网址随便指</b><span>API key 直接写在节点参数里，一导出、一转发，等于把钥匙一起给了；网址拿上游数据拼出来，就成了别人进来的门（SSRF）。</span></div>
+      <div class="card"><b>算力烧完，不知花在哪</b><span>AI 节点没上限、超时重试重新扣费。自家踩过：重试 7 次，3 小时烧掉全天一半多算力；翻 1,390 条账单写申诉才要回。</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-kicker">怎么跑 · HOW IT WORKS</div>
+    <h2>你这边大约五分钟</h2>
+    <p class="sec-sub">开始不用通话；不接你的实例；不要凭据。</p>
+    <div class="steps">
+      <div class="step"><span class="s">STEP 01</span><b>发我 JSON</b>从 n8n 导出 workflow（菜单 → Download），<strong>先删掉凭证</strong>；只读静态扫描，不连你的实例、不改你的数据。邮箱或 GitHub issue 都行，先看样张再决定也成。</div>
+      <div class="step"><span class="s">STEP 02</span><b>免费 3 个红旗</b>24 小时内回你 3 个最要紧的问题，每条写明：哪个节点、为什么危险、怎么改。值不值得往下做，你看了再定。</div>
+      <div class="step"><span class="s">STEP 03</span><b>全审 · 修好</b>10 项检查逐条过，给一份按严重度排好的修复清单；60 分钟一起走一遍，改完 14 天内再跑一次，看问题清干净没有。</div>
+    </div>
+  </section>
+
+  <section id="zh-sample">
+    <div class="sec-kicker">样张报告</div>
+    <h2>真实跑出来的，不是示意图</h2>
+    <p class="sec-sub">示例 workflow「Quote Request Intake（故意留了破绽）」，用公开检查脚本实跑：<code>python scripts/audit_workflow.py examples/sample_workflow.json</code>。</p>
+
+    <div class="sheet">
+      <div class="sheet-top">
+        <div><strong style="font-family:Georgia,serif;font-size:19px;">n8n workflow audit — Quote Request Intake</strong><div class="tiny">示例 · 故意留了破绽 · 只对导出的 JSON 做静态检查</div></div>
+        <div class="stats"><strong>检出 12 项</strong><span class="pill high">4 高</span><span class="pill med">6 中</span><span class="pill low">2 低</span></div>
+      </div>
+
+      <div class="flag">
+        <div class="row"><span class="pill high">高</span><span class="chk">trigger-security</span><span class="node">Quote Webhook</span></div>
+        <div class="t">公开 webhook 无鉴权，接受任意请求</div>
+        <p><b>为什么危险：</b>这个 webhook 没配 Header Auth、Basic Auth 或 n8n 凭据。谁拿到 URL，都能往里发任意 JSON。</p>
+        <p><b>修法：</b>在 webhook 节点开 Header Auth 或 Basic Auth；或在下一节点验证 HMAC 签名，验不过就关闭流程。</p>
+      </div>
+      <div class="flag">
+        <div class="row"><span class="pill high">高</span><span class="chk">code-safety</span><span class="node">Parse Request</span></div>
+        <div class="t">Code 节点用了 eval()</div>
+        <p><b>为什么危险：</b>这段代码命中了风险模式。Code 节点跑在 n8n 进程里，能访问 workflow 数据。</p>
+        <p><b>修法：</b>别动态执行代码、别读环境变量；显式传入参数，出站请求改用 HTTP Request 节点。</p>
+      </div>
+      <div class="flag">
+        <div class="row"><span class="pill high">高</span><span class="chk">failure-paths</span><span class="node">(workflow)</span></div>
+        <div class="t">没有配置 error workflow</div>
+        <p><b>为什么危险：</b>跑失败时，除非在 Workflow Settings 里设了 error workflow，否则没人会收到通知。</p>
+        <p><b>修法：</b>建一条小的 error workflow（Error Trigger → Slack／Email／心跳）并挂在这里。</p>
+      </div>
+      <div class="flag">
+        <div class="row"><span class="pill high">高</span><span class="chk">credentials</span><span class="node">Save to CRM</span></div>
+        <div class="t">疑似硬编码密钥（OpenAI 式 key）</div>
+        <p><b>为什么危险：</b>节点参数里躺着一串钥匙形状的文本，不在命名凭据里。</p>
+        <p><b>修法：</b>搬进命名凭据（或经凭据引用的环境变量），并轮换这把 key。</p>
+      </div>
+      <p class="tiny" style="margin-top:8px;">另外还有：6 个中（Code 节点读环境变量、HTTP 节点无重试、HTTP 节点声明了 auth 却没挂凭据、URL 由上游数据拼出、AI agent 没有结构化输出解析器、失败后节点继续执行）与 2 个低（AI agent 护栏待人工确认、完整执行载荷被保留）。</p>
+    </div>
+
+    <div class="note"><strong>这份报告看不到什么：</strong>静态检查只读导出的 JSON。运行时日志、凭据在服务商那边的权限范围、queue mode 与实例设置、发送或写入前是否真有人工审批 —— 这些没法从导出文件核实，报告会明写「未核实」，不会假装查过。</div>
+    <p class="tiny" style="margin-top:12px;">完整公开样张：<a href="sample-report.md">sample-report.md ↗</a> · 自己重跑这 12 条：<code>python scripts/audit_workflow.py examples/sample_workflow.json</code> · 完整清单与检查脚本：<a href="https://github.com/luluhsiao99/n8n-workflow-audit" rel="noopener">github.com/luluhsiao99/n8n-workflow-audit</a></p>
+  </section>
+
+  <section id="zh-checks">
+    <div class="sec-kicker">公开标准 · WHAT WE CHECK</div>
+    <h2>十项检查</h2>
+    <p class="sec-sub">标准是公开的。付费买的是判断、是你这份导出里的证据，以及按优先级排好的修复清单。</p>
+    <table>
+      <tr><th>#</th><th>检查项</th><th>算「过」的条件</th><th class="c">不过时的严重度</th></tr>
+      <tr><td>1</td><td><strong>触发器鉴权</strong></td><td>webhook 用 Header／Basic／n8n 凭据鉴权，或下一节点 HMAC 校验、失败即关闭</td><td class="c">none → 高</td></tr>
+      <tr><td>2</td><td><strong>凭证管理</strong></td><td>参数里无密钥；挂了命名凭据；权限最小</td><td class="c">硬编码→高 · 其余→中</td></tr>
+      <tr><td>3</td><td><strong>失败路径</strong></td><td>挂了 error workflow；HTTP 有退避重试；写／发节点不静默继续</td><td class="c">无 error workflow→高 · 其余→中</td></tr>
+      <tr><td>4</td><td><strong>幂等</strong></td><td>upsert key、去重集或 run id 让重复投递无害</td><td class="c">中</td></tr>
+      <tr><td>5</td><td><strong>并发与限流</strong></td><td>并发有上限；尊重第三方限流；cron 不重叠</td><td class="c">中</td></tr>
+      <tr><td>6</td><td><strong>AI 节点安全</strong></td><td>工具白名单；结构化输出解析器；花费／频率上限；有副作用的动作前有人工闸门</td><td class="c">中（不可信输入能触达工具→高）</td></tr>
+      <tr><td>7</td><td><strong>数据卫生</strong></td><td>设了执行历史保留；日志里没有 PII 或 token</td><td class="c">低–中</td></tr>
+      <tr><td>8</td><td><strong>变更安全</strong></td><td>workflow 进版本控制；节点版本锁定；能先测试再上生产</td><td class="c">中</td></tr>
+      <tr><td>9</td><td><strong>测试覆盖</strong></td><td>超时、脏输入、重复投递三种都真回放过</td><td class="c">中</td></tr>
+      <tr><td>10</td><td><strong>交接</strong></td><td>写了负责人、回滚步骤、坏了先查哪三处</td><td class="c">低–中</td></tr>
+    </table>
+    <p class="tiny" style="margin-top:10px;">第 4、5、8、9、10 项在公开清单里标为「manual」：这些要你回答一句，不是靠字符串匹配能查出来的。说清楚边界：静态扫描看不到运行时日志、凭证实际权限、工具是否真受限、有没有人真的审批。这四项报告里会单独列为「须你配合确认」，不会假装查过。</p>
+  </section>
+
+  <section id="zh-evidence">
+    <div class="sec-kicker">凭什么信我 · SAMPLE &amp; EVIDENCE</div>
+    <h2>跟你说话的人是谁</h2>
+    <p class="sec-sub"><strong>LuLu Hsiao（蕭如秀）</strong>—— AI agent 与流程顾问，一人公司，台北（UTC+8）。20+ 年流程与内控顾问：IPO 内控八大循环、审批矩阵、职责分离、PMP；9 个行业 12 次 ERP/MES 导入。审计点先靠眼睛看出：哪该拦截、哪没留痕、哪会静默断，再用 10 项检查逐条坐实。一个人做，不转包；报告里的每一句都对得上导出里的那一行。</p>
+    <div class="grid2">
+      <a class="card ev" href="sample-report.md" target="_blank" rel="noopener"><span class="n">N8N 体检样张 · 12 条发现</span><b>缺鉴权、缺出错通知、缺去重</b><span>做坏的导出挑出 12 个缺口（4 严重 · 6 中等 · 2 轻微），可重跑。</span><span class="go">sample-report.md ↗</span></a>
+      <a class="card ev" href="https://github.com/luluhsiao99/BlackBox/blob/main/RUN_EVIDENCE_T40.md" target="_blank" rel="noopener"><span class="n">BLACKBOX · 22 条陷阱实跑</span><b>22 条套路攻防线找漏</b><span>15 拦、5 拦下并标坏数据、2 良性放行，缺口 0；自动测试 37 项全过。</span><span class="go">RUN_EVIDENCE_T40.md ↗</span></a>
+      <a class="card ev" href="https://github.com/luluhsiao99/inputguard/blob/main/JUDGE_PROBES.md" target="_blank" rel="noopener"><span class="n">INPUTGUARD · 27/27 + 17/17</span><b>自己出题找盲区</b><span>27 道留出案例、17 道刁钻探针全中，缺口 0；自动测试 124 项全过。</span><span class="go">JUDGE_PROBES.md ↗</span></a>
+      <a class="card ev" href="https://github.com/BYTEX-TRADE/bytex/pull/2901" target="_blank" rel="noopener"><span class="n">BYTEX 开源贡献 · PR #2901</span><b>读别人的交易库找缺的指标</b><span>TEMA 补上，专项 9 项 + 全仓 527 项测试全过；另修 Bybit 测试网配置（#2859）。</span><span class="go">PR #2901 ↗</span></a>
+    </div>
+    <p class="tiny" style="margin-top:10px;">四处样本都是自己写的代码实跑，原件全公开，点开就能核。大部分测试在本地 checkout 里跑，日志在各仓库里 —— 没有做成 GitHub Actions 的绿勾。</p>
+  </section>
+
+  <section id="zh-pricing">
+    <div class="sec-kicker">交付什么 · 多少钱</div>
+    <h2>固定价。没有订阅，没有锁定。</h2>
+    <p class="sec-sub">一条 workflow。报告是你的，交给自己的工程师照着修也可以。</p>
+    <div class="grid2">
+      <div class="pricebox dark">
+        <div class="plabel">全审 · 固定价</div>
+        <div class="price">USD 450 <small>/ 一条 workflow</small></div>
+        <div class="tiny"><strong style="color:#e2b36a;">首发 USD 99，限前 3 单</strong> —— 换一份匿名的 before/after 案例授权。</div>
+        <ul>
+          <li>一条线上 workflow 的十项检查</li>
+          <li>按严重度排的修复清单 —— 每项指到具体节点与设置</li>
+          <li>修复包 —— 可粘贴的参数与 JSON 补丁</li>
+          <li>60 分钟录影走查</li>
+          <li>14 天复测</li>
+        </ul>
+        <div class="tiny">文档与脚本留给你，改完能自己再跑；要人代修，报告里逐项报价、开工前先估价。每条 workflow 一次体检；我不接管你的生产实例。</div>
+        <div class="tiny"><strong style="color:#e2b36a;">算力检验</strong>：报告单列一页 —— 静态扫描 0 token（样张实跑 0.002 秒出 79 行）、写明哪步用 AI、整单耗多少；不另收算力费。</div>
+      </div>
+      <div class="pricebox">
+        <div class="plabel">免费 · 24 小时</div>
+        <div class="price">USD 0</div>
+        <p style="margin:2px 0 0;font-size:14.5px;"><strong>3 个最重红旗，24 小时内回。</strong></p>
+        <ul>
+          <li>3 个红旗：节点、为什么危险、严重度、一句修法</li>
+          <li>不用通话</li>
+          <li>不接实例、不要凭据</li>
+          <li>没用就删掉</li>
+        </ul>
+        <p class="tiny" style="margin:0;">寄到 <a href="mailto:luluhsiao99@gmail.com">luluhsiao99@gmail.com</a>，或点下面的按钮，从你的邮箱直接开始。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="zh-faq">
+    <div class="sec-kicker">常见问题</div>
+    <h2>发送之前</h2>
+    <details><summary>要交凭据或给你账号权限吗？</summary><p>不用。给从 n8n 导出的 workflow JSON（菜单 → Download），把 live 凭据移除即可。我不索取账号权限或 API key，也不会连到你的实例。</p></details>
+    <details><summary>三个红旗都没打中我担心的事怎么办？</summary><p>那这份样张就是免费的，不用付钱。三个都没对上你的担心，就当多看了一页，也不用回我。</p></details>
+    <details><summary>修复也可以给你做吗？</summary><p>可以 —— 要人代修，报告里逐项报价、开工前先估价。报告本身也会写到自家工程师能照单修的程度。</p></details>
+    <details><summary>哪些 workflow 适用？</summary><p>n8n 的 workflow，尤其是 AI 搭出来的（AI Agent／LangChain 节点、Code 节点、webhook、HTTP 请求、写 CRM 的流程）。每次体检一条。</p></details>
+    <details><summary>开始需要我准备什么？</summary><p>两样：导出的 workflow JSON（不含 live 凭据），加一句它该做什么、你最担心什么。</p></details>
+    <details><summary>会用 AI 跑我的流吗？算力怎么算？</summary><p>静态扫描是本地脚本：不联网、不调模型，0 token（样张实跑 0.002 秒、79 行）。AI 只用来读导出和写报告；报告里的「算力检验」那页写明哪步用了 AI、整单耗多少。不另收算力费。</p></details>
+  </section>
+
+  <div class="contact" id="zh-contact">
+    <div class="sec-kicker" style="color:#e2b36a;">从这里开始</div>
+    <h2>发一份导出，换三个红旗。</h2>
+    <p>一封邮件就够。附上导出的 JSON（删掉密钥），加一句你最担心什么，24 小时内你会收到 3 个最可能坏点。不划算，就不往下做。</p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:luluhsiao99@gmail.com?subject=%E5%85%8D%E8%B4%B9%20n8n%20%E7%BA%A2%E6%97%97%E6%A0%B7%E5%BC%A0%E7%94%B3%E8%AF%B7%20%EF%BC%88%E7%94%9F%E6%88%90%E7%9A%84%20workflow%20JSON%EF%BC%89&amp;body=LuLu%20%E5%A5%BD%EF%BC%8C%0A%0A%E9%99%84%E4%BB%B6%E6%98%AF%E6%88%91%E5%AF%BC%E5%87%BA%E7%9A%84%20n8n%20workflow%20JSON%EF%BC%88%E5%B7%B2%E7%A7%BB%E9%99%A4%20live%20%E5%87%AD%E6%8D%AE%EF%BC%89%E3%80%82%0A%0A%E5%AE%83%E5%BA%94%E8%AF%A5%E8%B4%9F%E8%B4%A3%EF%BC%9A%20%0A%E6%88%91%E6%9C%80%E6%8B%85%E5%BF%83%E7%9A%84%EF%BC%9A%20%0A%0A%E8%B0%A2%E8%B0%A2%EF%BC%81">寄出 workflow 导出</a>
+      <a class="btn ghost" style="border-color:#f2efe6;color:#f2efe6;" href="#zh-sample">再看一次样张报告</a>
+    </div>
+    <div class="links">
+      <a href="mailto:luluhsiao99@gmail.com">luluhsiao99@gmail.com</a>
+      <a href="one-pager.html">中文一页纸</a>
+      <a href="sample-report.md">sample-report.md</a>
+      <a href="https://github.com/luluhsiao99/n8n-workflow-audit" rel="noopener">n8n-workflow-audit</a>
+      <a href="https://github.com/luluhsiao99" rel="noopener">GitHub 个人页</a>
+      <a href="https://www.freelancer.com/portfolio-items/13805753-n8n-workflow-hardening-audit" rel="noopener">Freelancer 作品集</a>
+    </div>
+  </div>
+  <footer>
+    <span>© 2026 LuLu Hsiao · 台北 · UTC+8 · 中英</span>
+    <span>n8n Workflow Hardening Audit · 每条 workflow 固定价 · 总站 v0.2 · 2026-12-26</span>
+  </footer>
+</div>
+
+</div>
+<script>
+(function(){
+  var btns = document.querySelectorAll('[data-lang-btn]');
+  function set(l){
+    document.documentElement.lang = (l === 'zh') ? 'zh-Hans' : 'en';
+    var els = document.querySelectorAll('[data-lang]');
+    for (var i = 0; i < els.length; i++) els[i].hidden = (els[i].getAttribute('data-lang') !== l);
+    for (var j = 0; j < btns.length; j++) btns[j].setAttribute('aria-pressed', btns[j].getAttribute('data-lang-btn') === l ? 'true' : 'false');
+  }
+  for (var k = 0; k < btns.length; k++) (function(b){
+    b.addEventListener('click', function(){ set(b.getAttribute('data-lang-btn')); });
+  })(btns[k]);
+  var h = (location.hash || '').toLowerCase();
+  var nav = (navigator.language || '').toLowerCase();
+  var start = (h.indexOf('zh') === 0) ? 'zh' : (h.indexOf('en') === 0 ? 'en' : (nav.indexOf('zh') === 0 ? 'zh' : 'en'));
+  set(start);
+})();
+</script>
 </body>
 </html>
