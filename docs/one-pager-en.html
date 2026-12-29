@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>n8n Workflow Hardening Audit · One-pager · 2026-12-25</title>
+<title>n8n Workflow Hardening Audit · One-pager · 2026-12-29 v0.3</title>
 <style>
   :root{
     --ink:#131a23; --muted:#5a6574; --faint:#8b97a7;
@@ -55,6 +55,9 @@
   .statline span{white-space:nowrap}
   .statline span+span{border-left:1px solid rgba(255,255,255,.24);padding-left:14px}
   .statline b{font-size:14.5px;font-weight:800;margin-right:4px}
+  .rt-banner{margin-top:7px;padding:5px 10px;border-radius:7px;background:rgba(255,215,106,.16);border:1px solid rgba(255,215,106,.45);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:12px;line-height:1.4}
+  .rt-banner b{font-size:14px;font-weight:800;color:#ffd76a;letter-spacing:.02em}
+  .rt-banner span{font-size:10.5px;opacity:.92}
 
   /* ---------- section ---------- */
   section{padding:16px 26px 0}
@@ -93,6 +96,8 @@
   .chk .sev.med{color:#7e5b08;background:#fcf2d6}
   .note{margin:5px 0 0;font-size:10.5px;color:var(--muted);line-height:1.55}
   .note b{color:#25313f}
+  .rt-box{margin-top:6px;padding:6px 10px;background:#fff8e9;border:1px solid #eed08a;border-left:3px solid var(--amber);border-radius:6px;font-size:10.5px;line-height:1.6;color:#25313f}
+  .rt-box b{color:#0a2740;font-weight:800}
 
   /* 04 three panels */
   .three2{display:grid;grid-template-columns:1.12fr 1fr;gap:8px}
@@ -210,6 +215,7 @@
       <span><b>24h</b> free reply, 3 red flags</span>
       <span><b>60 min</b> walkthrough + <b>14-day</b> retest</span>
     </div>
+    <div class="rt-banner"><b>Configured ≠ Effective at Runtime</b><span>One more check: from reading config to verifying runtime effect · covers check 06 and the four “needs your confirmation” items</span></div>
   </header>
 
   <section>
@@ -256,6 +262,7 @@
       <div class="chk"><div class="n">10<span class="sev med">LOW–MED</span></div><div class="t">Handover</div><div class="d">Who is on call? How to roll back, where to look first — is any of it written down?</div></div>
     </div>
     <p class="note"><b>Scope, stated plainly:</b> a static scan can't see runtime logs, real credential permissions, whether tools are truly restricted, or whether a human really approves. Those four are listed in the report as “needs your confirmation” — I won't pretend I checked them.</p>
+    <div class="rt-box"><b>One more check · Effective at Runtime:</b> <b>Configured ≠ Effective at Runtime.</b> For check 06 and those four “needs your confirmation” items, a runtime-evidence review verifies what actually took effect: a 200 response isn't proof of scoring, a block isn't proof of no false positives, and each item is recorded as truly effective or merely rewritten. No instance access, no sensors installed — checked against an evidence checklist, with a dedicated “Effective at Runtime” review page in the report. Not part of the static scan; never presented as automatically checked.</div>
   </section>
 
   <section>
@@ -307,7 +314,7 @@
       <h3>What you get · What it costs</h3>
       <ul>
         <li class="free"><b>Free</b>: 3 heaviest red flags, back in 24 h; a 20-year process consultant's brain directing AI to find them — not a script dumping output.</li>
-        <li><b>Full audit USD 450</b> (launch <b class="hl">USD 99</b>, first 3 orders): 10 checks, severity-ranked fix list, 60-min walkthrough, 14-day retest.</li>
+        <li><b>Full audit USD 450</b> (launch <b class="hl">USD 99</b>, first 3 orders): 10 checks, severity-ranked fix list, 60-min walkthrough, 14-day retest; plus an “Effective at Runtime” review page (Configured ≠ Effective at Runtime).</li>
         <li class="amber">The doc and scripts are yours — re-run them after fixes; done-for-you fixes quoted per item.</li>
         <li><b>Compute check</b>: one page in the report — scan uses 0 tokens (0.002 s, 79 lines), which step uses AI, total burn; no extra compute fee.</li>
       </ul>
@@ -322,7 +329,7 @@
   </div>
 
   <footer>
-    <div>n8n Workflow Hardening Audit · one-pager · 2026-12-25</div>
+    <div>n8n Workflow Hardening Audit · one-pager · 2026-12-29 v0.3 (same links, same pricing)</div>
     <div class="fl">
       <a href="https://github.com/luluhsiao99/n8n-workflow-audit">Repo n8n-workflow-audit</a> ·
       <a href="https://luluhsiao99.github.io/n8n-workflow-audit/one-pager.html">中文版 · Chinese one-pager</a> ·

@@ -60,6 +60,7 @@ truth and is updated in place, so these links stay valid.
 - One-page brief (online): [中文版](https://luluhsiao99.github.io/n8n-workflow-audit/one-pager.html) · [English](https://luluhsiao99.github.io/n8n-workflow-audit/one-pager-en.html) — source: [`docs/one-pager.html`](docs/one-pager.html), [`docs/one-pager-en.html`](docs/one-pager-en.html).
 - Earlier layout, kept for the record: [`docs/one-pager-en-zh.html`](docs/one-pager-en-zh.html), [`docs/one-pager.pdf`](docs/one-pager.pdf), [`docs/one-pager-en-zh.pdf`](docs/one-pager-en-zh.pdf) — archived; its wording differs from the current brief.
 - Free sample: send one workflow export (credentials removed) and get a short red-flag list back.
+- v0.3 (2026-12-29): added one more check — **Configured ≠ Effective at Runtime** (配好了 ≠ 运行时生效): a runtime-evidence review for check 06 and the four “needs your confirmation” items, reported on a dedicated page. Links and pricing unchanged; earlier layout kept in `backups/v2026-12-25/`.
 - Hire / questions: [luluhsiao99@gmail.com](mailto:luluhsiao99@gmail.com) · GitHub issues on this repo.
 
 ## Who is behind this

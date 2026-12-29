@@ -162,6 +162,7 @@
     <h1>Worked last week.<br>Silent now?</h1>
     <p class="gold">◆ You can&rsquo;t fix what you can&rsquo;t see ◆</p>
     <p class="lead">Never the tools — the brain running them.</p>
+    <p class="gold" style="font-size:17px;">Configured ≠ Effective at Runtime — one more check: from reading config to verifying runtime effect.</p>
     <p class="sub">I take the n8n workflow you already run, show what&rsquo;s exposed, add the guardrails, and write it down so the next person can follow. Send the exported JSON (credentials removed): free, within 24 hours, the 3 likeliest break points, each with the exact node and a one-line fix. Full audit: 10 checks, a severity-ranked fix list, a 60-minute walkthrough, and a 14-day retest.</p>
     <div class="cta">
       <a class="btn primary" href="mailto:luluhsiao99@gmail.com?subject=n8n%20workflow%20checkup%20-%20free%20look%20at%203%20red%20flags&amp;body=Hi%20LuLu%2C%0A%0AHere%20is%20my%20exported%20n8n%20workflow%20JSON%20(live%20credentials%20removed)%2C%20as%20an%20attachment.%0A%0AWhat%20it%20should%20do%3A%20%0AWhat%20worries%20me%20most%3A%20%0A%0AThanks!">Send JSON → 3 red flags free</a>
@@ -238,6 +239,7 @@
     </div>
 
     <div class="note"><strong>What this report cannot see:</strong> static checks read the exported JSON only. Runtime logs, credential scopes in the provider, queue mode and instance settings, and whether a human really approves before a send or write — none of these are verifiable from an export, and the report says so instead of implying they were checked.</div>
+    <div class="note" style="background:#fff8e9;border:1px solid #eed08a;border-left:3px solid var(--amber);border-radius:6px;padding:8px 12px;color:#25313f;"><strong>One more check · Effective at Runtime (Configured ≠ Effective at Runtime):</strong> for check 06 and the four “needs your confirmation” items, a runtime-evidence review verifies what actually took effect — a 200 response isn't proof of scoring, a block isn't proof of no false positives. No instance access, no sensors installed; checked against an evidence checklist, reported on a dedicated page, never presented as part of the static scan.</div>
     <p class="tiny" style="margin-top:12px;">Read the full public sample: <a href="sample-report.md">sample-report.md ↗</a> · Re-run the 12 yourself: <code>python scripts/audit_workflow.py examples/sample_workflow.json</code> · Checklist and checker: <a href="https://github.com/luluhsiao99/n8n-workflow-audit" rel="noopener">github.com/luluhsiao99/n8n-workflow-audit</a></p>
   </section>
 
@@ -338,7 +340,7 @@
   </div>
   <footer>
     <span>© 2026 LuLu Hsiao · Taipei · UTC+8 · EN / 中文</span>
-    <span>n8n Workflow Hardening Audit · fixed fee per workflow · home v0.2 · 2026-12-26</span>
+    <span>n8n Workflow Hardening Audit · fixed fee per workflow · home v0.3 · 2026-12-29（same links, same pricing）</span>
   </footer>
 </div>
 
@@ -366,6 +368,7 @@
     <h1>上周还好的 n8n 流，<br>这周不吭声了？</h1>
     <p class="gold">◆ 找出问题才能改善问题 ◆</p>
     <p class="lead">从来缺的不是工具，是指挥工具的大脑。</p>
+    <p class="gold" style="font-size:17px;">配好了 ≠ 运行时生效 —— 补一格：从看配置，到核真生效。</p>
     <p class="sub">不搭新的，只把已经跑起来的那条 n8n 流查清楚、补上拦截、交代明白，让下一个人接手也看得懂。把导出的 JSON（先删凭证）发我：24 小时内免费告诉你 3 个最可能坏在哪，每条写明哪个节点、为什么、怎么改。全审＝10 项检查、按严重度排好的修复清单、60 分钟走查、14 天复测。</p>
     <div class="cta">
       <a class="btn primary" href="mailto:luluhsiao99@gmail.com?subject=%E5%85%8D%E8%B4%B9%20n8n%20%E7%BA%A2%E6%97%97%E6%A0%B7%E5%BC%A0%E7%94%B3%E8%AF%B7%20%EF%BC%88%E7%94%9F%E6%88%90%E7%9A%84%20workflow%20JSON%EF%BC%89&amp;body=LuLu%20%E5%A5%BD%EF%BC%8C%0A%0A%E9%99%84%E4%BB%B6%E6%98%AF%E6%88%91%E5%AF%BC%E5%87%BA%E7%9A%84%20n8n%20workflow%20JSON%EF%BC%88%E5%B7%B2%E7%A7%BB%E9%99%A4%20live%20%E5%87%AD%E6%8D%AE%EF%BC%89%E3%80%82%0A%0A%E5%AE%83%E5%BA%94%E8%AF%A5%E8%B4%9F%E8%B4%A3%EF%BC%9A%20%0A%E6%88%91%E6%9C%80%E6%8B%85%E5%BF%83%E7%9A%84%EF%BC%9A%20%0A%0A%E8%B0%A2%E8%B0%A2%EF%BC%81">发 JSON，免费看 3 个红旗 →</a>
@@ -442,6 +445,7 @@
     </div>
 
     <div class="note"><strong>这份报告看不到什么：</strong>静态检查只读导出的 JSON。运行时日志、凭据在服务商那边的权限范围、queue mode 与实例设置、发送或写入前是否真有人工审批 —— 这些没法从导出文件核实，报告会明写「未核实」，不会假装查过。</div>
+    <div class="note" style="background:#fff8e9;border:1px solid #eed08a;border-left:3px solid var(--amber);border-radius:6px;padding:8px 12px;color:#25313f;"><strong>补一格 · 运行时生效（配好了 ≠ 运行时生效）：</strong>对第 06 项与四项「须你配合确认」，另有运行时硬证据复检：发出去了不等于真生效、拦住了还要证明没误伤，逐格记哪条真起作用。不连你的实例、不装传感器，按证据清单核，报告单列「运行时生效」复检页；不含在静态扫描里，不假装自动查过。</div>
     <p class="tiny" style="margin-top:12px;">完整公开样张：<a href="sample-report.md">sample-report.md ↗</a> · 自己重跑这 12 条：<code>python scripts/audit_workflow.py examples/sample_workflow.json</code> · 完整清单与检查脚本：<a href="https://github.com/luluhsiao99/n8n-workflow-audit" rel="noopener">github.com/luluhsiao99/n8n-workflow-audit</a></p>
   </section>
 
@@ -542,7 +546,7 @@
   </div>
   <footer>
     <span>© 2026 LuLu Hsiao · 台北 · UTC+8 · 中英</span>
-    <span>n8n Workflow Hardening Audit · 每条 workflow 固定价 · 总站 v0.2 · 2026-12-26</span>
+    <span>n8n Workflow Hardening Audit · 每条 workflow 固定价 · 总站 v0.3 · 2026-12-29（链接与定价不变）</span>
   </footer>
 </div>
 
