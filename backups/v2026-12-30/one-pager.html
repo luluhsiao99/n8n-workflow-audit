@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>n8n 工作流体检 · 一页纸 · 2026-12-29 v0.3</title>
+<style>
+  :root{
+    --ink:#131a23; --muted:#5a6574; --faint:#8b97a7;
+    --line:#dce3ed; --bg:#edf1f6; --sheet:#f8fafd;
+    --navy:#0a2740; --navy2:#0f3d60; --blue:#1468b0; --blue2:#2b8fd6;
+    --soft:#e9f2fa; --soft2:#f2f7fc; --amber:#f0b429;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font:12.5px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .sheet{width:840px;max-width:100%;margin:14px auto;background:var(--sheet);border-radius:12px;box-shadow:0 12px 36px rgba(10,39,64,.16);overflow:hidden}
+
+  /* ---------- header ---------- */
+  header{position:relative;padding:11px 26px 8px;color:#fff;background:linear-gradient(120deg,#081f33 0%,#0e3859 55%,#12507c 100%)}
+  header:after{content:"";position:absolute;left:0;bottom:0;height:4px;width:100%;background:linear-gradient(90deg,var(--amber) 0 84px,#2f9bd6 84px 168px,transparent 168px)}
+  .hd-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+  .eyebrow{font-size:9.5px;letter-spacing:.22em;opacity:.7;font-weight:700;text-transform:uppercase}
+  h1{margin:4px 0 3px;font-size:23px;line-height:1.2;font-weight:800;letter-spacing:.2px}
+  h1 small{font-size:13px;font-weight:600;opacity:.72;margin-left:8px;letter-spacing:0}
+  .hd-copy{flex:1 1 auto;min-width:0;max-width:660px}
+  .hookline{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0}
+  .hookline .hk{font-size:16px;line-height:1.3;font-weight:800;letter-spacing:.2px;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+  .hookline .tg{font-size:13px;line-height:1.35;font-weight:700;letter-spacing:.2px;opacity:.93;border-left:1px solid rgba(255,255,255,.4);padding-left:10px}
+  .hookline .tg b{font-weight:800;color:#ffd76a}
+  .pricebox{flex:0 0 auto;min-width:158px;height:52px;margin-top:10px;display:flex;flex-direction:column;justify-content:center;border:1px solid rgba(255,255,255,.32);border-radius:9px;padding:0 11px;text-align:right;background:rgba(255,255,255,.07)}
+  .pricebox .k{font-size:8.5px;letter-spacing:.14em;opacity:.72}
+  .pricebox .v{font-size:18px;font-weight:800;line-height:1.15;margin-top:1px;white-space:nowrap}
+  .pricebox .v s{font-size:10.5px;font-weight:600;opacity:.7;margin-left:5px}
+  .pricebox .s{font-size:9.5px;opacity:.85;margin-top:1px;white-space:nowrap}
+  .motto-top{display:flex;align-items:center;gap:14px;margin:7px 0 3px;max-width:630px;font-size:34px;line-height:1.14;font-weight:800;color:#ffd76a;letter-spacing:.13em;text-shadow:0 2px 16px rgba(255,215,106,.24)}
+  .motto-top i{flex:1;height:2px;background:linear-gradient(90deg,rgba(255,215,106,0),rgba(255,215,106,.55))}
+  .motto-top i:last-child{background:linear-gradient(90deg,rgba(255,215,106,.55),rgba(255,215,106,0))}
+  .motto-top span{padding-left:.13em;white-space:nowrap}
+  .motto-top b{font-size:13px;line-height:1;color:#ffd76a;letter-spacing:0}
+  .motto-top+.hookline{margin-top:3px}
+  .cta-row{display:flex;align-items:center;gap:12px;margin-top:7px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:7px;background:var(--amber);color:#0a2740;font-weight:800;font-size:12.5px;padding:8px 14px;border-radius:8px;text-decoration:none;letter-spacing:.01em}
+  .btn:hover{filter:brightness(1.05)}
+  .btn small{font-weight:600;font-size:10.5px;opacity:.8}
+  .cta-note{flex:1 1 auto;min-width:0;font-size:10.5px;line-height:1.5;opacity:.88}
+  .mailchip{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:2px;flex:0 0 auto;min-width:158px;height:52px;text-decoration:none;border:1px solid rgba(255,215,106,.52);background:rgba(255,255,255,.08);border-radius:8px;padding:0 10px;white-space:nowrap}
+  .mailchip .k{font-size:8.5px;letter-spacing:.12em;font-weight:700;color:#ffd76a;opacity:.92}
+  .mailchip .v{font-size:11.5px;font-weight:800;color:#fff;line-height:1.25}
+  .mailchip:hover{background:rgba(255,255,255,.17);border-color:#ffd76a}
+  .cta-note .lead{display:block;font-size:11.5px;font-weight:700;color:#fff;letter-spacing:.1px;margin-bottom:1px}
+  .cta-note .lead b{color:#ffd76a;font-weight:800}
+  .statline{display:flex;align-items:baseline;justify-content:space-between;margin-top:7px;border-top:1px solid rgba(255,255,255,.18);padding-top:7px;font-size:11.5px;line-height:1.3;opacity:.92;white-space:nowrap}
+  .statline span{white-space:nowrap}
+  .statline span+span{border-left:1px solid rgba(255,255,255,.24);padding-left:14px}
+  .statline b{font-size:14.5px;font-weight:800;margin-right:4px}
+  .rt-banner{margin-top:7px;padding:5px 10px;border-radius:7px;background:rgba(255,215,106,.16);border:1px solid rgba(255,215,106,.45);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:12px;line-height:1.4}
+  .rt-banner b{font-size:14px;font-weight:800;color:#ffd76a;letter-spacing:.04em}
+  .rt-banner span{font-size:10.5px;opacity:.92}
+
+  /* ---------- section ---------- */
+  section{padding:16px 26px 0}
+  .sec-h{display:flex;align-items:baseline;gap:8px;margin:0 0 5px}
+  .sec-h .no{font-size:14.5px;font-weight:800;color:var(--blue)}
+  .sec-h .zh{font-size:14.5px;font-weight:800}
+  .sec-h .en{margin-left:auto;font-size:9px;letter-spacing:.2em;color:var(--faint);font-weight:600;text-transform:uppercase}
+
+  /* 01 pains */
+  .three{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .pain{background:var(--soft2);border-left:3px solid var(--blue2);border-radius:7px;padding:8px 11px 8px}
+  .pain b{display:block;font-size:12.5px;margin-bottom:2px}
+  .pain p{margin:0;font-size:10.5px;line-height:1.58;color:#3b4757}
+  .pain code{font-family:ui-monospace,Consolas,monospace;font-size:10px;background:#e3edf7;border-radius:3px;padding:0 3px;color:#0d4c7e}
+  .oneline{margin:6px 0 0;font-size:11.5px;color:#25313f}
+  .oneline b{font-weight:800}
+
+  /* 02 flow */
+  .flow{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;align-items:stretch}
+  .step{border-radius:9px;padding:7px 12px;background:var(--soft);border:1px solid #d2e3f4}
+  .step.hot{background:#fff8e9;border-color:#efc96e}
+  .step .t{font-size:12.5px;font-weight:800;display:flex;align-items:center;gap:6px}
+  .step .t i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;font-size:10px;font-weight:800;background:var(--blue);color:#fff}
+  .step.hot .t i{background:var(--amber);color:#0a2740}
+  .step .d{font-size:10.5px;line-height:1.58;margin-top:4px;color:#374352}
+  .step .d em{font-style:normal;font-weight:700;color:#0d4c7e}
+  .arr{display:flex;align-items:center;justify-content:center;color:#8db3d2;font-size:15px;font-weight:800}
+
+  /* 03 checks */
+  .grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+  .chk{background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+  .chk .n{font-size:9.5px;font-weight:800;color:var(--blue);letter-spacing:.04em}
+  .chk .t{font-size:11.5px;font-weight:800;margin:1px 0 2px}
+  .chk .d{font-size:10px;line-height:1.52;color:#42505f}
+  .chk .sev{display:inline-block;margin-left:4px;font-size:8.5px;font-weight:700;color:#a8321f;background:#fdece9;border-radius:4px;padding:0 4px;vertical-align:1px;line-height:1.4}
+  .chk .sev.med{color:#7e5b08;background:#fcf2d6}
+  .note{margin:5px 0 0;font-size:10.5px;color:var(--muted);line-height:1.55}
+  .note b{color:#25313f}
+  .rt-box{margin-top:6px;padding:6px 10px;background:#fff8e9;border:1px solid #eed08a;border-left:3px solid var(--amber);border-radius:6px;font-size:10.5px;line-height:1.6;color:#25313f}
+  .rt-box b{color:#0a2740;font-weight:800}
+
+  /* 04 three panels */
+  .three2{display:grid;grid-template-columns:1.12fr 1fr;gap:8px}
+  .panel.offer{margin-top:7px;background:linear-gradient(180deg,#fffaf0,#fff3dc);border:1px solid #eed08a}
+  .panel.offer h3{color:var(--ink)}
+  .panel.offer h3:before{background:var(--amber)}
+  .panel.offer ul{display:grid;grid-template-columns:1.24fr 1.16fr .92fr 1.14fr;gap:3px 13px}
+  .panel.offer li.free b{background:linear-gradient(180deg,#ffd76a,#f2b426);color:#1b2530;border-radius:4px;padding:0 6px;box-shadow:0 1px 2px rgba(160,100,0,.25)}
+  .panel.offer li b.hl{color:#c25e00}
+  .panel.offer li.amber:before{background:var(--amber)}
+  .panel{background:linear-gradient(180deg,#fffaf0,#fff3dc);border:1px solid #eed08a;border-radius:9px;padding:7px 11px}
+  .panel h3{margin:0 0 5px;font-size:12.5px;font-weight:800;display:flex;align-items:center;gap:6px}
+  .panel h3:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--amber);flex:0 0 auto}
+  .panel ul{margin:0;padding:0;list-style:none}
+  .panel li{position:relative;padding-left:11px;font-size:10px;line-height:1.58;color:#2f3c4b;margin-bottom:2px}
+  .panel li:before{content:"";position:absolute;left:1px;top:6px;width:4.5px;height:4.5px;border-radius:50%;background:var(--blue2)}
+  .panel li b{color:#131a23}
+  .panel li.amber:before{background:var(--amber)}
+  .lead-quote{margin:0 0 6px;padding:4px 7px 4px 8px;border-left:3px solid var(--amber);background:#fff;border-radius:0 6px 6px 0;font-size:10.5px;font-weight:600;line-height:1.55;color:#2b3b4d}
+  .lead-quote b{color:#0a2740;font-weight:800}
+  .motto{display:flex;align-items:center;gap:12px;margin:16px 26px 0;font-size:13px;font-weight:800;color:#0d4c7e;letter-spacing:.34em}
+  .motto i{flex:1;height:1px;background:linear-gradient(90deg,rgba(159,192,222,0),#9fc0de)}
+  .motto i:last-child{background:linear-gradient(90deg,#9fc0de,rgba(159,192,222,0))}
+  .motto span{padding-left:.34em;white-space:nowrap}
+  .motto b{font-size:7px;line-height:1;color:var(--amber);letter-spacing:0}
+  .finding{font-family:ui-monospace,Consolas,monospace;font-size:9.5px;color:#1f2b3a;background:#fff;border:1px solid #ecd9ae;border-radius:6px;padding:2px 7px;margin-bottom:3px;display:flex;gap:6px}
+  .finding span.tag{flex:0 0 auto;font-weight:800;color:#a8321f}
+  .finding.m span.tag{color:#7e5b08}
+  .tot{font-size:10px;color:var(--muted);margin:4px 0 0}
+  .tot b{color:#131a23}
+  .run{margin-top:5px;background:#fff7e3;border:1px dashed #e3c58e;border-radius:5px;padding:3px 6px 4px}
+  .run b{display:block;font-size:8.5px;font-weight:800;color:#8a5205;letter-spacing:.02em;margin-bottom:1px}
+  .run code{display:block;font-family:ui-monospace,Consolas,monospace;font-size:9px;line-height:1.45;color:#12324a;overflow-wrap:anywhere}
+
+  /* samples（挂在「凭什么信我」名下） */
+  .sub-h{display:flex;align-items:baseline;gap:7px;margin:7px 0 4px}
+  .sub-h .zh{font-size:11.5px;font-weight:800;color:#0d4c7e;display:flex;align-items:center;gap:5px}
+  .sub-h .zh:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue2);flex:0 0 auto}
+  .sub-h .zh em{font-style:normal;font-weight:800;color:#8a5205;background:#fdf0d2;border:1px solid #f0d79a;border-radius:4px;padding:0 5px;margin-left:2px;font-size:10.5px}
+  .sub-h .en{margin-left:auto;font-size:9px;font-weight:600;color:var(--faint);letter-spacing:.06em}
+  .samples{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+  .smp{background:#fff;border:1px solid var(--line);border-radius:8px;padding:3px 9px 4px}
+  .smp .k{font-size:10px;font-weight:800;color:#0d4c7e;display:flex;justify-content:space-between;align-items:baseline;gap:4px}
+  .smp .k a{font-size:9px;font-weight:600;color:var(--faint);text-decoration:none;white-space:nowrap}
+  .smp .k a:hover{color:var(--blue)}
+  .smp .big{font-size:15px;font-weight:800;line-height:1.2;margin:2px 0 1px;color:#131a23}
+  .smp .big i{font-style:normal;font-size:9.5px;font-weight:600;color:var(--muted);margin-left:2px}
+  .smp .d{font-size:9.5px;line-height:1.5;color:#42505f}
+  .smp .d b{color:#0d3a5c;font-weight:800}
+  .smp .d i.ar{font-style:normal;color:#c07a10;font-weight:800}
+  .smp .d code{font-family:ui-monospace,Consolas,monospace;font-size:9px;background:#e3edf7;border-radius:3px;padding:0 3px;color:#0d4c7e}
+
+  /* ---------- bottom cta ---------- */
+  .bcta{margin:12px 26px 0;padding:8px 14px;border-radius:10px;background:linear-gradient(120deg,#0a2740,#134a72);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .bcta .txt{font-size:11.5px;line-height:1.5;opacity:.95}
+  .bcta .txt b{font-weight:800;color:#ffd76a}
+  .bcta .mail{font-size:12.5px;font-weight:800;text-decoration:none;color:#0a2740;background:linear-gradient(180deg,#ffe08a,#f5b81f);border-radius:7px;padding:8px 15px;white-space:nowrap;box-shadow:0 2px 9px rgba(0,0,0,.22)}
+
+  /* ---------- links + footer ---------- */
+  footer{margin-top:7px;padding:6px 26px 7px;border-top:1px solid var(--line);background:#f1f5fa;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:9.5px;color:var(--muted)}
+  footer .fl a{color:#0f4c81;text-decoration:none}
+  footer .fl a:hover{text-decoration:underline}
+
+  @media (max-width:860px){
+    .motto-top{font-size:26px;gap:10px}
+    .motto-top b{font-size:10px}
+    .hookline{display:block}
+    .hookline .tg{display:block;border-left:0;padding-left:0;margin-top:3px}
+  }
+  @media (max-width:760px){
+    .hd-top{flex-direction:column}
+    .statline{flex-wrap:wrap;row-gap:6px;white-space:normal;justify-content:flex-start}
+    .statline span+span{margin-left:10px;padding-left:10px}
+    .three,.three2{grid-template-columns:1fr}
+    .panel.offer ul{grid-template-columns:1fr 1fr}
+    .arr{transform:rotate(90deg);height:15px}
+    .grid5{grid-template-columns:repeat(2,1fr)}
+    .samples{grid-template-columns:repeat(2,1fr)}
+    .bcta{flex-direction:column;align-items:flex-start}
+  }
+  @media print{
+    body{background:#fff}
+    .sheet{margin:0;box-shadow:none;border-radius:0;width:100%}
+    @page{size:A4;margin:0}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <header>
+    <div class="hd-top">
+      <div class="hd-copy">
+        <div class="eyebrow">N8N WORKFLOW RELIABILITY · ONE-PAGE SERVICE BRIEF</div>
+        <h1>n8n 工作流体检<small>Workflow Hardening Audit</small></h1>
+      </div>
+      <div class="pricebox">
+        <div class="k">全审定价 PRICE</div>
+        <div class="v">USD 99 <s>450</s></div>
+        <div class="s">首发三单 · 之后回 450</div>
+      </div>
+    </div>
+    <div class="motto-top"><i></i><b>◆</b><span>找出问题才能改善问题</span><b>◆</b><i></i></div>
+    <p class="hookline"><span class="hk">上周还好的 n8n 流，这周不吭声了？</span><span class="tg">从来缺的不是工具，<b>是指挥工具的大脑。</b></span></p>
+    <div class="cta-row">
+      <a class="btn" href="mailto:luluhsiao99@gmail.com?subject=n8n%20workflow%20checkup%20-%20%E5%85%8D%E8%B4%B9%E7%9C%8B%203%20%E4%B8%AA%E7%BA%A2%E6%97%97&body=%E8%BF%99%E6%98%AF%E6%88%91%E7%9A%84%20n8n%20workflow%20JSON%EF%BC%88%E5%B7%B2%E5%88%A0%E9%99%A4%E5%87%AD%E8%AF%81%EF%BC%89%EF%BC%9A%0D%0A%0D%0A">发 JSON，免费看 3 个红旗 →</a>
+      <div class="cta-note"><span class="lead">把导出的 workflow JSON 发我，<b>24 小时内免费告诉你 3 个最可能坏在哪。</b></span></div>
+      <a class="mailchip" href="mailto:luluhsiao99@gmail.com?subject=n8n%20workflow%20checkup%20-%20%E5%85%8D%E8%B4%B9%E7%9C%8B%203%20%E4%B8%AA%E7%BA%A2%E6%97%97" title="点开发信给 luluhsiao99@gmail.com"><span class="k">EMAIL · 点开发信</span><span class="v">luluhsiao99@gmail.com</span></a>
+    </div>
+    <div class="statline">
+      <span><b>10</b>项检查</span>
+      <span><b>12</b>条发现</span>
+      <span><b>24</b>小时免费回 3 个红旗</span>
+      <span><b>60</b>分钟走查 + <b>14</b>天复测</span>
+    </div>
+    <div class="rt-banner"><b>配好了 ≠ 运行时生效</b><span>补一格：从看配置，到核真生效 · 对应第 06 项 AI 节点安全与四项「须你配合确认」</span></div>
+  </header>
+
+  <section>
+    <div class="sec-h"><span class="no">01</span><span class="zh">它解决什么</span><span class="en">WHY</span></div>
+    <div class="three">
+      <div class="pain"><b>流停了，没人知道</b><p>没设出错通知，节点报错就停在那，直到客户来问。更坑的是设成「出错也继续」：节点红了，整条流看着还是绿的。</p></div>
+      <div class="pain"><b>重跑一次，多写一条</b><p>同一条消息来两次，没有去重：CRM 多一行、确认信多发一封，还查不出是哪一次。</p></div>
+      <div class="pain"><b>密码明文、网址随便指</b><p>API key 直接写在节点参数里，一导出、一转发，等于把钥匙一起给了；网址拿上游数据拼出来，就成了别人进来的门（SSRF）。</p></div>
+      <div class="pain"><b>算力烧完，不知花在哪</b><p>AI 节点没上限、超时重试重新扣费。自家踩过：重试 7 次，3 小时烧掉全天一半多算力；翻 1,390 条账单写申诉才要回。</p></div>
+    </div>
+    <p class="oneline"><b>n8n 体检只做一件事：</b>不搭新的，只把已跑起来的那条流查清楚、补上拦截、交代明白，让下一个人接手也看得懂。</p>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="no">02</span><span class="zh">怎么开始</span><span class="en">HOW IT WORKS</span></div>
+    <div class="flow">
+      <div class="step hot">
+        <div class="t"><i>1</i>发我 JSON</div>
+        <div class="d">n8n 里把 workflow 导出，<em>先删掉凭证</em>；只读静态扫描，不连你的实例、不改你的数据。邮箱或 GitHub issue 都行，先看样张再决定也成。</div>
+      </div>
+      <div class="step">
+        <div class="t"><i>2</i>免费 3 个红旗</div>
+        <div class="d"><em>24 小时内</em>回你 3 个最要紧的问题，每条写明：哪个节点、为什么危险、怎么改。值不值得往下做，你看了再定。</div>
+      </div>
+      <div class="step">
+        <div class="t"><i>3</i>全审 · 修好</div>
+        <div class="d">10 项检查逐条过，给一份按严重度排好的修复清单；60 分钟一起走一遍，改完 14 天内再跑一次，<em>看问题清干净没有。</em></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="no">03</span><span class="zh">查什么</span><span class="en">WHAT WE CHECK</span></div>
+    <div class="grid5">
+      <div class="chk"><div class="n">01<span class="sev">高危</span></div><div class="t">触发器鉴权</div><div class="d">谁都能调这个入口吗？没开鉴权、用默认密码、或密钥直接拼在网址里，都是敞着门</div></div>
+      <div class="chk"><div class="n">02<span class="sev">高危</span></div><div class="t">凭证管理</div><div class="d">API key 有没有明文写在节点里？该挂凭证的挂了吗？权限给得是否过大</div></div>
+      <div class="chk"><div class="n">03<span class="sev">高危</span></div><div class="t">失败路径</div><div class="d">出错了会通知谁？没配出错通知、重试不隔一会儿、写库发信失败了还往下走</div></div>
+      <div class="chk"><div class="n">04<span class="sev med">中</span></div><div class="t">幂等</div><div class="d">同一条消息来两次，会不会多写一行、多发一封？有没有按唯一编号去重</div></div>
+      <div class="chk"><div class="n">05<span class="sev med">中</span></div><div class="t">并发与限流</div><div class="d">定时任务会不会叠在一起跑？外部接口的限频，超了有没有数</div></div>
+      <div class="chk"><div class="n">06<span class="sev med">中</span></div><div class="t">AI 节点安全</div><div class="d">AI 能碰哪些工具、会不会直接发信或下单？输出校验、花费上限、动手前要人点确认</div></div>
+      <div class="chk"><div class="n">07<span class="sev med">低–中</span></div><div class="t">数据卫生</div><div class="d">执行记录里存了什么？客户资料、密码、令牌会不会躺在里面被人看到</div></div>
+      <div class="chk"><div class="n">08<span class="sev med">中</span></div><div class="t">变更安全</div><div class="d">改坏了能退回去吗？版本固定了吗、进了版本库吗、上线前有地方先试吗</div></div>
+      <div class="chk"><div class="n">09<span class="sev med">中</span></div><div class="t">测试覆盖</div><div class="d">三种常见事故试过没有：接口超时、收到脏数据、同一条消息重复投递</div></div>
+      <div class="chk"><div class="n">10<span class="sev med">低–中</span></div><div class="t">交接</div><div class="d">出事了谁管？怎么回滚、先查哪里，有没有写下来</div></div>
+    </div>
+    <p class="note"><b>说清楚边界：</b>静态扫描看不到运行时日志、凭证实际权限、工具是否真受限、有没有人真的审批。这四项报告里会单独列为「须你配合确认」，不会假装查过。</p>
+    <div class="rt-box"><b>补一格 · 运行时生效</b>：<b>配好了 ≠ 运行时生效</b>。对上面第 06 项与四项「须你配合确认」，另有运行时硬证据复检：发出去了不等于真生效，拦住了还要证明没误伤，逐格记哪条真起作用、哪条只是换了写法。不连你的实例、不装传感器，按证据清单核，报告单列「运行时生效」复检页；不含在静态扫描里，不假装自动查过。</div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="no">04</span><span class="zh">长什么样 · 凭什么信我 · 交付什么</span><span class="en">SAMPLE &amp; EVIDENCE</span></div>
+    <div class="three2">
+      <div class="panel">
+        <h3>样张里最重的 4 条（实跑输出）</h3>
+        <div class="finding"><span class="tag">高</span><span>Quote Webhook：公开无鉴权，谁都能 POST</span></div>
+        <div class="finding"><span class="tag">高</span><span>Parse Request：Code 节点里 eval()</span></div>
+        <div class="finding"><span class="tag">高</span><span>(workflow)：没配 Error Workflow，失败无人知</span></div>
+        <div class="finding"><span class="tag">高</span><span>Save to CRM：节点参数里疑似硬编码密钥（sk-…）</span></div>
+        <p class="tot">12 条＝4 高 / 6 中 / 2 低，每条都写「为什么 · 怎么改」。</p>
+        <div class="run"><b>自己重跑这 12 条：</b><code>python scripts/audit_workflow.py examples/sample_workflow.json</code></div>
+      </div>
+      <div class="panel">
+        <h3>凭什么信我</h3>
+        <ul>
+          <li><b>20+ 年流程与内控顾问</b>：IPO 内控八大循环、审批矩阵、职责分离、PMP；9 行业 12 次 ERP/MES 导入。</li>
+          <li>审计点先靠眼睛看出：哪该拦截、哪没留痕、哪会静默断，再用 10 项检查逐条坐实。</li>
+          <li>下面四处样本都是自己写的代码实跑，原件全公开，点开就能核。</li>
+          <li class="amber">一个人做，不转包；报告里的每一句都对得上导出里的那一行。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="sub-h"><span class="zh">四处样本都是实跑 · <em>发现流程缺失</em></span><span class="en">点标题旁原件可核</span></div>
+    <div class="samples">
+      <div class="smp">
+        <div class="k">n8n 体检样张 <a href="https://github.com/luluhsiao99/n8n-workflow-audit/blob/main/docs/sample-report.md">sample-report.md ↗</a></div>
+        <div class="big">12 <i>条发现</i></div>
+        <div class="d"><b>缺鉴权、缺出错通知、缺去重</b> <i class="ar">→</i> 做坏的导出挑出 12 个缺口（4 严重 · 6 中等 · 2 轻微），可重跑</div>
+      </div>
+      <div class="smp">
+        <div class="k">BlackBox <a href="https://github.com/luluhsiao99/BlackBox/blob/main/RUN_EVIDENCE_T40.md">RUN_EVIDENCE_T40.md ↗</a></div>
+        <div class="big">22 <i>条陷阱实跑</i></div>
+        <div class="d"><b>22 条套路攻防线找漏</b> <i class="ar">→</i> 15 拦、5 拦下并标坏数据、2 良性放行，缺口 0；自动测试 37 项全过</div>
+      </div>
+      <div class="smp">
+        <div class="k">inputguard <a href="https://github.com/luluhsiao99/inputguard/blob/main/JUDGE_PROBES.md">JUDGE_PROBES.md ↗</a></div>
+        <div class="big">27/27 <i>+ 17/17</i></div>
+        <div class="d"><b>自己出题找盲区</b> <i class="ar">→</i> 27 道留出案例、17 道刁钻探针全中，缺口 0；自动测试 124 项全过</div>
+      </div>
+      <div class="smp">
+        <div class="k">Bytex 开源贡献 <a href="https://github.com/BYTEX-TRADE/bytex/pull/2901">PR #2901 ↗</a></div>
+        <div class="big">527/527</div>
+        <div class="d"><b>读别人的交易库找缺的指标</b> <i class="ar">→</i> TEMA 补上，专项 9 项 + 全仓 527 项测试全过；另修 Bybit 测试网配置</div>
+      </div>
+    </div>
+    <div class="panel offer">
+      <h3>交付什么 · 多少钱</h3>
+      <ul>
+        <li class="free"><b>免费</b>：3 个最重红旗，24 小时内回；20 多年流程顾问的大脑，指挥 AI 替你找问题，不是脚本吐完就发你。</li>
+        <li><b>全审 USD 450</b>（首发 <b class="hl">USD 99</b>，限前 3 单）：10 项检查、按严重度排的修复清单、60 分钟走查、14 天复测；另附「运行时生效」复检页（配好了 ≠ 运行时生效）。</li>
+        <li class="amber">文档与脚本留给你，改完能自己再跑；要人代修，报告里逐项报价。</li>
+        <li><b>算力检验</b>：报告单列一页——扫描 0 token（0.002 秒出 79 行），写明哪步用 AI、整单耗多少；不另收算力费。</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="motto"><i></i><b>◆</b><span>找出问题才能改善问题</span><b>◆</b><i></i></div>
+
+  <div class="bcta">
+    <div class="txt">先免费试一次：把导出的 JSON（删掉密钥）发来，<b>24 小时内回你 3 个红旗</b>。不划算，就不往下做。</div>
+    <a class="mail" href="mailto:luluhsiao99@gmail.com?subject=n8n%20workflow%20checkup%20-%20%E5%85%8D%E8%B4%B9%E7%9C%8B%203%20%E4%B8%AA%E7%BA%A2%E6%97%97">luluhsiao99@gmail.com</a>
+  </div>
+
+  <footer>
+    <div>n8n 工作流体检 · 一页纸 · 2026-12-29 v0.3（链接与定价不变）</div>
+    <div class="fl">
+      <a href="https://github.com/luluhsiao99/n8n-workflow-audit">主仓 n8n-workflow-audit</a> ·
+      <a href="https://luluhsiao99.github.io/n8n-workflow-audit/one-pager-en.html">一页纸 English</a> ·
+      <a href="https://www.freelancer.com/portfolio-items/13805753-n8n-workflow-hardening-audit">Freelancer 作品集</a> ·
+      <a href="https://github.com/luluhsiao99/luluhsiao99">GitHub 主页</a>
+    </div>
+    <div>联系：luluhsiao99@gmail.com</div>
+  </footer>
+
+</div>
+</body>
+</html>
