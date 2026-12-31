@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>White-label n8n delivery bench · partner one-pager · 2026-12-31 v1</title>
+<meta name="robots" content="noindex">
+<style>
+  :root{
+    --ink:#131a23; --muted:#5a6574; --faint:#8b97a7;
+    --line:#dce3ed; --bg:#edf1f6; --sheet:#f8fafd;
+    --navy:#0a2740; --navy2:#0f3d60; --blue:#1468b0; --blue2:#2b8fd6;
+    --soft:#e9f2fa; --soft2:#f2f7fc; --amber:#f0b429;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font:12.5px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .sheet{width:840px;max-width:100%;margin:14px auto;background:var(--sheet);border-radius:12px;box-shadow:0 12px 36px rgba(10,39,64,.16);overflow:hidden}
+
+  header{position:relative;padding:11px 26px 8px;color:#fff;background:linear-gradient(120deg,#081f33 0%,#0e3859 55%,#12507c 100%)}
+  header:after{content:"";position:absolute;left:0;bottom:0;height:4px;width:100%;background:linear-gradient(90deg,var(--amber) 0 84px,#2f9bd6 84px 168px,transparent 168px)}
+  .hd-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+  .eyebrow{font-size:9.5px;letter-spacing:.22em;opacity:.7;font-weight:700;text-transform:uppercase}
+  h1{margin:4px 0 3px;font-size:23px;line-height:1.2;font-weight:800;letter-spacing:.2px}
+  .hd-copy{flex:1 1 auto;min-width:0;max-width:640px}
+  .hookline{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0}
+  .hookline .hk{font-size:16px;line-height:1.3;font-weight:800;letter-spacing:.2px;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+  .hookline .tg{font-size:13px;line-height:1.35;font-weight:700;letter-spacing:.2px;opacity:.93;border-left:1px solid rgba(255,255,255,.4);padding-left:10px}
+  .hookline .tg b{font-weight:800;color:#ffd76a}
+  .pricebox{flex:0 0 auto;min-width:158px;height:52px;margin-top:10px;display:flex;flex-direction:column;justify-content:center;border:1px solid rgba(255,255,255,.32);border-radius:9px;padding:0 11px;text-align:right;background:rgba(255,255,255,.07)}
+  .pricebox .k{font-size:8.5px;letter-spacing:.14em;opacity:.72}
+  .pricebox .v{font-size:18px;font-weight:800;line-height:1.15;margin-top:1px;white-space:nowrap}
+  .pricebox .s{font-size:9.5px;opacity:.85;margin-top:1px;white-space:nowrap}
+  .motto-top{display:flex;align-items:center;gap:12px;margin:7px 0 3px;max-width:640px;font-size:31px;line-height:1.14;font-weight:800;color:#ffd76a;letter-spacing:.03em;text-shadow:0 2px 16px rgba(255,215,106,.24)}
+  .motto-top i{flex:1;height:2px;background:linear-gradient(90deg,rgba(255,215,106,0),rgba(255,215,106,.55))}
+  .motto-top i:last-child{background:linear-gradient(90deg,rgba(255,215,106,.55),rgba(255,215,106,0))}
+  .motto-top span{padding-left:.06em;white-space:nowrap}
+  .motto-top b{font-size:13px;line-height:1;color:#ffd76a;letter-spacing:0}
+  .motto-top+.hookline{margin-top:3px}
+  .cta-row{display:flex;align-items:center;gap:12px;margin-top:7px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:7px;background:var(--amber);color:#0a2740;font-weight:800;font-size:12.5px;padding:8px 14px;border-radius:8px;text-decoration:none;letter-spacing:.01em}
+  .btn:hover{filter:brightness(1.05)}
+  .cta-note{flex:1 1 auto;min-width:0;font-size:10.5px;line-height:1.5;opacity:.88}
+  .cta-note .lead{display:block;font-size:11.5px;font-weight:700;color:#fff;letter-spacing:.1px;margin-bottom:1px}
+  .cta-note .lead b{color:#ffd76a;font-weight:800}
+  .mailchip{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:2px;flex:0 0 auto;min-width:158px;height:52px;text-decoration:none;border:1px solid rgba(255,215,106,.52);background:rgba(255,255,255,.08);border-radius:8px;padding:0 10px;white-space:nowrap}
+  .mailchip .k{font-size:8.5px;letter-spacing:.12em;font-weight:700;color:#ffd76a;opacity:.92}
+  .mailchip .v{font-size:11.5px;font-weight:800;color:#fff;line-height:1.25}
+  .mailchip:hover{background:rgba(255,255,255,.17);border-color:#ffd76a}
+  .statline{display:flex;align-items:baseline;justify-content:space-between;margin-top:7px;border-top:1px solid rgba(255,255,255,.18);padding-top:7px;font-size:11.5px;line-height:1.3;opacity:.92;white-space:nowrap}
+  .statline span{white-space:nowrap}
+  .statline span+span{border-left:1px solid rgba(255,255,255,.24);padding-left:14px}
+  .statline b{font-size:14.5px;font-weight:800;margin-right:4px}
+  .rt-banner{margin-top:7px;padding:5px 10px;border-radius:7px;background:rgba(255,215,106,.16);border:1px solid rgba(255,215,106,.45);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:12px;line-height:1.4}
+  .rt-banner b{font-size:14px;font-weight:800;color:#ffd76a;letter-spacing:.02em}
+  .rt-banner span{font-size:10.5px;opacity:.92}
+
+  section{padding:16px 26px 0}
+  .sec-h{display:flex;align-items:baseline;gap:8px;margin:0 0 5px}
+  .sec-h .no{font-size:14.5px;font-weight:800;color:var(--blue)}
+  .sec-h .zh{font-size:14.5px;font-weight:800}
+  .sec-h .en{margin-left:auto;font-size:9px;letter-spacing:.2em;color:var(--faint);font-weight:600;text-transform:uppercase}
+
+  /* job types */
+  .jobs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .job{background:var(--soft2);border-left:3px solid var(--blue2);border-radius:7px;padding:8px 11px}
+  .job.hot{background:#fff8e9;border-left-color:var(--amber)}
+  .job .k{font-size:9px;font-weight:800;letter-spacing:.12em;color:var(--blue);text-transform:uppercase}
+  .job.hot .k{color:#a56400}
+  .job b{display:block;font-size:12.5px;margin:1px 0 2px}
+  .job p{margin:0;font-size:10.5px;line-height:1.58;color:#3b4757}
+  .job p em{font-style:normal;font-weight:700;color:#0d4c7e}
+  .oneline{margin:7px 0 0;font-size:11.5px;color:#25313f}
+  .oneline b{font-weight:800}
+
+  /* deliverables */
+  .grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+  .dlv{background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 9px}
+  .dlv .n{font-size:9.5px;font-weight:800;color:var(--blue);letter-spacing:.04em}
+  .dlv .t{font-size:11.5px;font-weight:800;margin:1px 0 2px}
+  .dlv .d{font-size:10px;line-height:1.52;color:#42505f}
+  .rt-box{margin-top:6px;padding:6px 10px;background:#fff8e9;border:1px solid #eed08a;border-left:3px solid var(--amber);border-radius:6px;font-size:10.5px;line-height:1.6;color:#25313f}
+  .rt-box b{color:#0a2740;font-weight:800}
+
+  /* rules + proof */
+  .two{display:grid;grid-template-columns:1.08fr 1fr;gap:9px}
+  .panel{background:linear-gradient(180deg,#fffaf0,#fff3dc);border:1px solid #eed08a;border-radius:9px;padding:7px 11px}
+  .panel h3{margin:0 0 5px;font-size:12.5px;font-weight:800;display:flex;align-items:center;gap:6px}
+  .panel h3:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--amber);flex:0 0 auto}
+  .panel ul{margin:0;padding:0;list-style:none}
+  .panel li{position:relative;padding-left:11px;font-size:10px;line-height:1.6;color:#2f3c4b;margin-bottom:2px}
+  .panel li:before{content:"";position:absolute;left:1px;top:6px;width:4.5px;height:4.5px;border-radius:50%;background:var(--blue2)}
+  .panel li b{color:#131a23}
+  .proof{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .pf{background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+  .pf .k{font-size:10px;font-weight:800;color:#0d4c7e;display:flex;justify-content:space-between;gap:4px;align-items:baseline}
+  .pf .k a{font-size:9px;font-weight:600;color:var(--faint);text-decoration:none;white-space:nowrap}
+  .pf .k a:hover{color:var(--blue)}
+  .pf .big{font-size:15px;font-weight:800;line-height:1.2;margin:2px 0 1px}
+  .pf .big i{font-style:normal;font-size:9.5px;font-weight:600;color:var(--muted);margin-left:2px}
+  .pf .d{font-size:9.5px;line-height:1.5;color:#42505f}
+  .pf .d b{color:#0d3a5c;font-weight:800}
+
+  .bcta{margin:12px 26px 0;padding:8px 14px;border-radius:10px;background:linear-gradient(120deg,#0a2740,#134a72);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .bcta .txt{font-size:11.5px;line-height:1.5;opacity:.95}
+  .bcta .txt b{font-weight:800;color:#ffd76a}
+  .bcta .mail{font-size:12.5px;font-weight:800;text-decoration:none;color:#0a2740;background:linear-gradient(180deg,#ffe08a,#f5b81f);border-radius:7px;padding:8px 15px;white-space:nowrap;box-shadow:0 2px 9px rgba(0,0,0,.22)}
+
+  footer{margin-top:7px;padding:6px 26px 7px;border-top:1px solid var(--line);background:#f1f5fa;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:9.5px;color:var(--muted)}
+  footer .fl a{color:#0f4c81;text-decoration:none}
+  footer .fl a:hover{text-decoration:underline}
+
+  @media (max-width:860px){
+    .motto-top{font-size:25px;gap:10px}
+    .hookline{display:block}
+    .hookline .tg{display:block;border-left:0;padding-left:0;margin-top:3px}
+  }
+  @media (max-width:760px){
+    .hd-top{flex-direction:column}
+    .jobs,.two,.proof{grid-template-columns:1fr}
+    .grid5{grid-template-columns:1fr 1fr}
+    .statline{flex-wrap:wrap;row-gap:6px;white-space:normal;justify-content:flex-start}
+    .statline span+span{margin-left:10px;padding-left:10px}
+    .bcta{flex-direction:column;align-items:flex-start}
+  }
+  @media print{
+    body{background:#fff}
+    .sheet{margin:0;box-shadow:none;border-radius:0;width:100%}
+    @page{size:A4;margin:0}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <header>
+    <div class="hd-top">
+      <div class="hd-copy">
+        <div class="eyebrow">N8N DELIVERY BENCH · PARTNER EDITION · WHITE-LABEL</div>
+        <h1>White-label n8n delivery bench</h1>
+      </div>
+      <div class="pricebox">
+        <div class="k">PRICING · HOW IT WORKS</div>
+        <div class="v">Per piece</div>
+        <div class="s">Quoted to your number</div>
+      </div>
+    </div>
+    <div class="motto-top"><i></i><b>◆</b><span>Your brand on it. My hands on it.</span><b>◆</b><i></i></div>
+    <p class="hookline"><span class="hk">Your pipeline is full. The n8n job is still waiting.</span><span class="tg">You sell and scope — <b>I build behind your name.</b></span></p>
+    <div class="cta-row">
+      <a class="btn" href="mailto:luluhsiao99@gmail.com?subject=White-label%20n8n%20delivery%20-%20one%20workflow%20for%20a%20fixed%20quote&amp;body=Here%20is%20the%20workflow%20JSON%20(credentials%20removed)%20and%20what%20the%20client%20expects%3A%0D%0A%0D%0A">Send one workflow → fixed quote in 24 h</a>
+      <div class="cta-note"><span class="lead">One real job is enough to judge the output — <b>first piece can be settled on acceptance.</b></span></div>
+      <a class="mailchip" href="mailto:luluhsiao99@gmail.com?subject=White-label%20n8n%20delivery%20capacity" title="Email luluhsiao99@gmail.com"><span class="k">EMAIL · CLICK TO WRITE</span><span class="v">luluhsiao99@gmail.com</span></a>
+    </div>
+    <div class="statline">
+      <span><b>≤3</b> working days · single flow</span>
+      <span><b>≤5</b> working days · multi-step</span>
+      <span><b>24 h</b> reply, UTC+8</span>
+      <span><b>30-day</b> bug warranty</span>
+    </div>
+    <div class="rt-banner"><b>Configured ≠ Effective at Runtime</b><span>Every piece is run against real data before handover — evidence attached, not just nodes wired.</span></div>
+  </header>
+
+  <section>
+    <div class="sec-h"><span class="no">01</span><span class="zh">What I take off your bench</span><span class="en">SCOPE</span></div>
+    <div class="jobs">
+      <div class="job hot">
+        <div class="k">F · Fix</div>
+        <b>A broken flow</b>
+        <p>An existing workflow erroring, missing data, timing out or duplicating runs. Reproduce → root cause → fix → regression verify. <em>Only make it run right — no new features.</em></p>
+      </div>
+      <div class="job">
+        <div class="k">A · Single flow</div>
+        <b>One job, end to end</b>
+        <p>1 trigger → 3–5 steps, up to 2 external systems. Basic error branch and failure notice included.</p>
+      </div>
+      <div class="job">
+        <div class="k">B · Multi-step</div>
+        <b>Real branching</b>
+        <p>≥6 steps or ≥3 external systems. Branches, retries, an error workflow, run logging and alerts.</p>
+      </div>
+      <div class="job">
+        <div class="k">C · AI / agent flow</div>
+        <b>LLM in the loop</b>
+        <p>Structured-output checks, tool calls or RAG, a fallback path, and a human guardrail where it matters.</p>
+      </div>
+      <div class="job">
+        <div class="k">V · Voice add-on</div>
+        <b>Voice step into a flow</b>
+        <p>Vapi / Retell call → transcript → structured fields → write-back, wired into an existing workflow.</p>
+      </div>
+      <div class="job">
+        <div class="k">M · P · Care &amp; Pack</div>
+        <b>Keep them alive</b>
+        <p>Care: up to 3 live flows, small changes, failed-run watch, one-page monthly report. Pack: three single-flow slots a month, one unused slot rolls over.</p>
+      </div>
+    </div>
+    <p class="oneline"><b>White-label means:</b> you keep the client and the relationship; the build arrives under your name, documented well enough that your team can run it without me.</p>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="no">02</span><span class="zh">What ships with every piece</span><span class="en">DELIVERABLES</span></div>
+    <div class="grid5">
+      <div class="dlv"><div class="n">01</div><div class="t">Workflow JSON</div><div class="d">Imports directly. No keys baked in — <b>credential_mapping.md</b> says what to bind where.</div></div>
+      <div class="dlv"><div class="n">02</div><div class="t">Acceptance tests</div><div class="d">3–5 cases: input → expected → measured, with evidence. At least one failure path.</div></div>
+      <div class="dlv"><div class="n">03</div><div class="t">Walkthrough</div><div class="d">Loom, ≤5 min: what was changed, where it breaks, how to read the log, how to roll back.</div></div>
+      <div class="dlv"><div class="n">04</div><div class="t">README</div><div class="d">Deploy steps, dependencies, limits and costs, known limits, change log.</div></div>
+      <div class="dlv"><div class="n">05</div><div class="t">30-day warranty</div><div class="d">Bugs inside this piece's scope fixed free. New scope is a new piece.</div></div>
+    </div>
+    <div class="rt-box"><b>Configured ≠ Effective at Runtime.</b> Each acceptance test is run on real data and logged with its evidence (screenshot or log line) — what was actually observed, not what the settings claim. If a test cannot be run in your environment, it is listed as “needs your confirmation”, never marked passed.</div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="no">03</span><span class="zh">How we work · Proof you can check</span><span class="en">TERMS &amp; EVIDENCE</span></div>
+    <div class="two">
+      <div class="panel">
+        <h3>White-label rules</h3>
+        <ul>
+          <li><b>Your name, your invoice.</b> Delivered under your brand; credit optional, none by default. Nothing of yours becomes my public case without written OK.</li>
+          <li><b>Your client stays yours.</b> I don't contact them and don't pitch them; introduced only by you.</li>
+          <li><b>NDA fine.</b> Sign yours or I send an English template.</li>
+          <li><b>Payment.</b> First piece can be settled on acceptance; after that we agree milestones before work starts.</li>
+          <li><b>Turnaround.</b> Single flow ≤3 working days, multi-step ≤5 — counted from access and sample data.</li>
+          <li><b>Pricing.</b> Quoted per piece after I see the job; tell me your number and we shape the scope to fit.</li>
+          <li><b>Reply.</b> UTC+8, within one business day. English / 中文; German readable.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="proof">
+          <div class="pf">
+            <div class="k">Sample audit <a href="https://luluhsiao99.github.io/n8n-workflow-audit/sample-report.md">sample-report.md ↗</a></div>
+            <div class="big">12 <i>findings</i></div>
+            <div class="d"><b>4 high · 6 medium · 2 low</b>, each with the node, why it's risky and how to fix it.</div>
+          </div>
+          <div class="pf">
+            <div class="k">Open repo <a href="https://github.com/luluhsiao99/n8n-workflow-audit">GitHub ↗</a></div>
+            <div class="big">10 <i>checks</i></div>
+            <div class="d"><b>Re-runnable</b> audit tool and scripts — verify the work instead of taking my word for it.</div>
+          </div>
+        </div>
+        <div class="panel" style="margin-top:8px">
+          <h3>Who builds it</h3>
+          <ul>
+            <li><b>20+ years in process &amp; internal-control consulting</b>: IPO internal-control cycles, approval matrices, segregation of duties, PMP; 9 industries, 12 ERP/MES rollouts.</li>
+            <li>One person, no subcontracting — the person who scopes your job is the person who builds it.</li>
+            <li>Every claim in a delivery traces to a line in the JSON, a test result, or a log line.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="bcta">
+    <div class="txt">Send one queued job (JSON, keys removed) — <b>fixed quote within 24 hours</b>, scope and turnaround stated.</div>
+    <a class="mail" href="mailto:luluhsiao99@gmail.com?subject=White-label%20n8n%20delivery%20-%20one%20workflow%20for%20a%20fixed%20quote">luluhsiao99@gmail.com</a>
+  </div>
+
+  <footer>
+    <div>White-label delivery bench · partner one-pager · 2026-12-31 v1 · not a public price list — pricing quoted per piece</div>
+    <div class="fl">
+      <a href="https://github.com/luluhsiao99/n8n-workflow-audit">Repo</a> ·
+      <a href="https://luluhsiao99.github.io/n8n-workflow-audit/sample-report.md">Sample report</a>
+    </div>
+    <div>Contact: luluhsiao99@gmail.com</div>
+    <div>© 2026 LuLu Hsiao. All rights reserved. Original framework and wording — please do not reproduce commercially without written permission.</div>
+  </footer>
+
+</div>
+</body>
+</html>
